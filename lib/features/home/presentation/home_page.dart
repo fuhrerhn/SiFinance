@@ -53,6 +53,7 @@ class _HomePageState extends State<HomePage> {
         MaterialPageRoute<void>(
           builder: (_) => ManualLoggingPage(
             repository: widget.manualLoggingRepository ?? _demo,
+            onOpenAiChat: _openAiChat,
             onSaved: () {
               if (mounted) setState(() => _transactionRevision++);
             },
@@ -65,6 +66,18 @@ class _HomePageState extends State<HomePage> {
       _selectedNavIndex = index;
       _openedTabs.add(index);
     });
+  }
+
+  /// Dibuka di atas Manual Logging, jadi tombol kembali balik ke form.
+  void _openAiChat() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (chatContext) => ChatPage(
+          service: _chatService,
+          onBack: () => Navigator.of(chatContext).pop(),
+        ),
+      ),
+    );
   }
 
   Future<void> _logout() async {

@@ -37,7 +37,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byType(DropdownButtonFormField<int>));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Belanja').last);
+    await tester.tap(find.text('Kebutuhan Rumah Tangga').last);
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), '250000');
     await tester.tap(find.byType(DropdownButtonFormField<BudgetPeriod>));
@@ -47,7 +47,7 @@ void main() {
     await tester.tap(find.text('Tambah Kategori Budget').last);
     await tester.pumpAndSettle();
     expect(find.byType(BudgetPage), findsOneWidget);
-    expect(find.text('Belanja'), findsOneWidget);
+    expect(find.text('Kebutuhan Rumah Tangga'), findsOneWidget);
 
     await tester.tap(find.text('Catat'));
     await tester.pumpAndSettle();
@@ -55,7 +55,7 @@ void main() {
     await tester.enterText(find.byType(TextField).first, '25000');
     await tester.tap(find.text('Tentukan kategori'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Belanja'));
+    await tester.tap(find.text('Kebutuhan Rumah Tangga'));
     await tester.pump();
     await tester.tap(find.text('Simpan'));
     await tester.pumpAndSettle();
@@ -74,7 +74,7 @@ void main() {
 
     await tester.tap(find.text('Dashboard'));
     await tester.pumpAndSettle();
-    expect(find.text('Belanja'), findsWidgets);
+    expect(find.text('Kebutuhan Rumah Tangga'), findsWidgets);
 
     await tester.tap(find.text('Transaksi'));
     await tester.pumpAndSettle();
