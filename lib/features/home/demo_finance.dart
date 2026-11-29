@@ -103,7 +103,12 @@ class _DemoBudgetRepository implements BudgetRepository {
   Future<List<BudgetCategory>> loadCategories() async => [
     for (final category in DemoFinance.categories)
       if (category.type == TransactionType.expense)
-        BudgetCategory(id: category.id, name: category.name),
+        BudgetCategory(
+          id: category.id,
+          name: category.name,
+          colorHex: category.colorHex,
+          iconName: category.iconName,
+        ),
   ];
 
   @override
@@ -142,6 +147,13 @@ class _DemoBudgetRepository implements BudgetRepository {
   Future<void> update(String id, BudgetInput input) async {
     if (!_inputs.containsKey(id)) throw StateError('Budget tidak ditemukan.');
     _inputs[id] = input;
+  }
+
+  @override
+  Future<void> delete(String id) async {
+    if (_inputs.remove(id) == null) {
+      throw StateError('Budget tidak ditemukan.');
+    }
   }
 }
 

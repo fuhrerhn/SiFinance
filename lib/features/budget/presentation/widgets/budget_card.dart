@@ -2,20 +2,23 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../domain/budget.dart';
 import '../budget_format.dart';
+import 'category_icon_box.dart';
 
 class BudgetCard extends StatelessWidget {
-  const BudgetCard({super.key, required this.budget, required this.onEdit});
+  const BudgetCard({
+    super.key,
+    required this.budget,
+    required this.onEdit,
+    required this.onDelete,
+  });
 
   final Budget budget;
   final VoidCallback onEdit;
+  final VoidCallback onDelete;
 
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    final categoryColor = colorFromHex(
-      budget.category.colorHex,
-      colors.primary,
-    );
     return Card(
       margin: EdgeInsets.zero,
       color: colors.surface,
@@ -28,19 +31,7 @@ class BudgetCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                Container(
-                  width: 24,
-                  height: 24,
-                  decoration: BoxDecoration(
-                    color: categoryColor,
-                    borderRadius: BorderRadius.circular(6),
-                  ),
-                  child: Icon(
-                    iconForCategory(budget.category.iconName),
-                    size: 14,
-                    color: Colors.white,
-                  ),
-                ),
+                CategoryIconBox(category: budget.category),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
@@ -53,17 +44,16 @@ class BudgetCard extends StatelessWidget {
                     ),
                   ),
                 ),
-                SizedBox(
-                  height: 24,
-                  child: OutlinedButton(
-                    onPressed: onEdit,
-                    style: OutlinedButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(horizontal: 14),
-                      minimumSize: Size.zero,
-                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                    ),
-                    child: const Text('Edit', style: TextStyle(fontSize: 11)),
-                  ),
+                _ActionButton(
+                  label: 'Hapus',
+                  color: colors.error,
+                  onPressed: onDelete,
+                ),
+                const SizedBox(width: 8),
+                _ActionButton(
+                  label: 'Edit',
+                  color: colors.primary,
+                  onPressed: onEdit,
                 ),
               ],
             ),
@@ -161,6 +151,36 @@ class _UsageBar extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _ActionButton extends StatelessWidget {
+  const _ActionButton({
+    required this.label,
+    required this.color,
+    required this.onPressed,
+  });
+
+  final String label;
+  final Color color;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: 24,
+      child: OutlinedButton(
+        onPressed: onPressed,
+        style: OutlinedButton.styleFrom(
+          foregroundColor: color,
+          side: BorderSide(color: color),
+          padding: const EdgeInsets.symmetric(horizontal: 14),
+          minimumSize: Size.zero,
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        ),
+        child: Text(label, style: const TextStyle(fontSize: 11)),
       ),
     );
   }

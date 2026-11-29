@@ -95,6 +95,18 @@ class SupabaseBudgetRepository implements BudgetRepository {
         .eq('user_id', userId);
   }
 
+  @override
+  Future<void> delete(String id) async {
+    final deleted = await client
+        .from(BudgetRow.table)
+        .delete()
+        .eq('id', id)
+        .eq('user_id', userId)
+        .select('id');
+    // Tanpa baris terhapus biasanya berarti ditolak RLS atau id tidak ada.
+    if (deleted.isEmpty) throw StateError('Budget tidak terhapus.');
+  }
+
   Map<String, dynamic> _payload(BudgetInput input, {bool includeUser = false}) {
     final range = input.period.rangeFor(_clock());
     return {
