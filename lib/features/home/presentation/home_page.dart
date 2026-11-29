@@ -136,10 +136,6 @@ class _HomePageState extends State<HomePage> {
             )
           else
             const SizedBox.shrink(),
-          if (_openedTabs.contains(5))
-            ChatPage(service: _chatService, onBack: () => _onNavTapped(0))
-          else
-            const SizedBox.shrink(),
         ],
       ),
       bottomNavigationBar: MediaQuery.viewInsetsOf(context).bottom == 0
@@ -896,13 +892,6 @@ class _HomePageState extends State<HomePage> {
                   index: 4,
                   icon: Icons.receipt_long_outlined,
                   label: 'Transaksi',
-                ),
-              ),
-              Expanded(
-                child: _buildNavItem(
-                  index: 5,
-                  icon: Icons.chat_bubble_outline,
-                  label: 'AI Chat',
                 ),
               ),
             ],
