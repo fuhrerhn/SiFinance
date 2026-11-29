@@ -336,6 +336,15 @@ class _CategorySheetState extends State<_CategorySheet> {
           (_hasFigmaGroup ? 'Lainnya' : 'Kategori ${widget.type.label}');
       groups.putIfAbsent(title, () => []).add(category);
     }
+    // Urutan di dalam kelompok mengikuti desain, bukan abjad dari database.
+    final order = _groupTitles.keys.toList();
+    for (final items in groups.values) {
+      if (items.every((c) => order.contains(c.name))) {
+        items.sort(
+          (a, b) => order.indexOf(a.name).compareTo(order.indexOf(b.name)),
+        );
+      }
+    }
     // Urutan kelompok mengikuti desain, kelompok lain di belakang.
     final titles = [
       for (final title in _groupOrder)
