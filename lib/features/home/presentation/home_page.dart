@@ -125,13 +125,15 @@ class _HomePageState extends State<HomePage> {
             BudgetPage(
               repository: widget.budgetRepository ?? _demo.budgets,
               transactionRevision: _transactionRevision,
+              onBack: () => _onNavTapped(0),
             )
           else
             const SizedBox.shrink(),
           if (_openedTabs.contains(4))
             HistoriTransaksiPage(
               repository:
-                  widget.historiTransaksiRepository ?? _demo.historyTransactions,
+                  widget.historiTransaksiRepository ??
+                  _demo.historyTransactions,
               transactionRevision: _transactionRevision,
             )
           else
