@@ -68,8 +68,8 @@ void main() {
       expect(transaction.category.id, 1);
       expect(transaction.location, 'Supermarket');
       expect(transaction.description, isNull);
-      expect(transaction.paymentAccount, 'Tunai');
-      expect(transaction.isPersonal, isTrue);
+      expect(transaction.paymentAccount, 'Gopay');
+      expect(transaction.isPersonal, isFalse);
     });
 
     test('gagal menyimpan memberi pesan dan data tidak hilang', () async {

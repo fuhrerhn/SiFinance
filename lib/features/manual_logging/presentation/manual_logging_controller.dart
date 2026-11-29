@@ -16,11 +16,11 @@ class ManualLoggingController extends ChangeNotifier {
   late DateTime _date;
   int _amount = 0;
   LogCategory? _category;
-  List<String> _accounts = ['Tunai', 'Gopay'];
-  String? _account = 'Tunai';
+  List<String> _accounts = ['Gopay'];
+  String? _account = 'Gopay';
   String _location = '';
   String _description = '';
-  bool _isPersonal = true;
+  bool _isPersonal = false;
 
   List<LogCategory> _categories = const [];
   bool _loadingCategories = true;
