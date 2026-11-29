@@ -82,9 +82,19 @@ void main() {
     expect(find.text('Histori Transaksi'), findsOneWidget);
     expect(find.byType(DashboardPage, skipOffstage: false), findsOneWidget);
 
-    await tester.tap(find.text('AI Chat'));
+    // AI Chat tidak ada di navbar, dibuka dari Manual Logging.
+    expect(find.text('AI Chat'), findsNothing);
+    await tester.tap(find.text('Catat'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Catat Menggunakan AI'));
     await tester.pumpAndSettle();
     expect(find.byType(ChatPage), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Kembali'));
+    await tester.pumpAndSettle();
+    expect(find.byType(ManualLoggingPage), findsOneWidget);
+    await tester.tap(find.byTooltip('Kembali'));
+    await tester.pumpAndSettle();
 
     await tester.tap(find.text('Beranda'));
     await tester.pumpAndSettle();
