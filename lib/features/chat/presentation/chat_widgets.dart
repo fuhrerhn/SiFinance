@@ -174,7 +174,7 @@ class QuickReplies extends StatelessWidget {
                 ),
               ),
               Text(
-                'mulai percakapan dengan ketuk kolom text atau gunakan balasan cepat berikut:',
+                'Mulai percakapan dengan mengetuk kolom teks atau gunakan balasan cepat berikut:',
                 style: TextStyle(
                   fontSize: 10,
                   height: 1.5,
