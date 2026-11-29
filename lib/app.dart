@@ -43,7 +43,14 @@ class SiFinanceApp extends StatelessWidget {
     } else if (chatOnly) {
       defaultHome = ChatPage(service: effectiveChatService);
     } else {
-      switch (startScreen) {
+      // Kalau sudah punya sesi, atau baru kembali dari login Google di web
+      // (alamatnya membawa ?code=), langsung ke AuthPage tanpa onboarding.
+      final resumeAuth =
+          client != null &&
+          startScreen == AppStartScreen.splash &&
+          (client.auth.currentSession != null ||
+              Uri.base.queryParameters.containsKey('code'));
+      switch (resumeAuth ? AppStartScreen.signIn : startScreen) {
         case AppStartScreen.splash:
           defaultHome = SplashPage(
             chatService: effectiveChatService,
