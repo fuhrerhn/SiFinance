@@ -221,7 +221,7 @@ class _ManualLoggingPageState extends State<ManualLoggingPage> {
           controller: _locationField,
           onChanged: _controller.setLocation,
           decoration: const InputDecoration(
-            hintText: 'Belanja dimana? (cth: pasar)',
+            hintText: 'Belinya dimana? (cth: pasar)',
           ),
         ),
         const SizedBox(height: 12),
@@ -229,7 +229,7 @@ class _ManualLoggingPageState extends State<ManualLoggingPage> {
           controller: _descriptionField,
           onChanged: _controller.setDescription,
           decoration: const InputDecoration(
-            hintText: 'Deskripsi (cth: beli buah)',
+            hintText: 'Beli apa (cth: sayur)',
           ),
         ),
         SwitchListTile(
