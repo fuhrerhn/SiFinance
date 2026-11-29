@@ -34,7 +34,8 @@ class SiFinanceApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final effectiveChatService = chatService ?? createChatService();
+    final effectiveChatService =
+        chatService ?? createChatService(supabase: this.client);
     final client = this.client;
 
     Widget defaultHome;

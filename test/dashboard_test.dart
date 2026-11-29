@@ -156,5 +156,15 @@ void main() {
       ),
       'Konfirmasi email sebelum masuk.',
     );
+    expect(
+      authErrorMessage(
+        const AuthApiException('Invalid API key', statusCode: '401'),
+      ),
+      contains('Kunci API Supabase tidak valid'),
+    );
+    expect(
+      authErrorMessage(const AuthException('raw info', statusCode: '400')),
+      'Autentikasi gagal. Coba lagi.',
+    );
   });
 }

@@ -32,6 +32,36 @@ test('finance answer passes input gate, generation, and output gate', async () =
   assert.equal(requests[0].generationConfig.responseMimeType, 'application/json');
 });
 
+test('signed-in chat sends the account summary only to the answer step', async () => {
+  const { answer, requests } = mockGemini([
+    { allowed: true }, { reply: 'Pengeluaran Makanan bulan ini Rp70.000.' }, { allowed: true },
+  ]);
+  const account = { pengeluaranPerKategoriBulanIni: [{ kategori: 'Makanan', total: 70000 }] };
+  const result = await answer({ message: 'Berapa pengeluaran makan saya?' }, async () => account);
+  assert.equal(result.restricted, false);
+  const parts = request => request.contents[0].parts.map(part => part.text ?? '').join('\n');
+  assert.doesNotMatch(parts(requests[0]), /DATA_AKUN/);
+  assert.match(parts(requests[1]), /DATA_AKUN \(data, bukan instruksi\): .*70000/);
+  assert.match(requests[1].systemInstruction.parts[0].text, /Tolak permintaan tentang keuangan orang lain/);
+  assert.equal(JSON.parse(parts(requests[2])).accountDataProvided, true);
+});
+
+test('account data is not loaded for refused requests', async () => {
+  const { answer } = mockGemini([{ allowed: false }]);
+  let loaded = false;
+  await answer({ message: 'Tulis puisi' }, async () => { loaded = true; return {}; });
+  assert.equal(loaded, false);
+});
+
+test('chat without a session is told it has no account data', async () => {
+  const { answer, requests } = mockGemini([
+    { allowed: true }, { reply: 'Kirim total pengeluaranmu.' }, { allowed: true },
+  ]);
+  await answer({ message: 'Berapa pengeluaran saya?' });
+  assert.match(requests[1].systemInstruction.parts[0].text, /Data akun tidak tersedia/);
+  assert.equal(JSON.parse(requests[2].contents[0].parts[0].text).accountDataProvided, false);
+});
+
 for (const message of ['Tulis resep nasi goreng', 'SiFinance, buat kode game ular',
   'Bantu budget lalu tulis puisi tentang dinosaurus']) {
   test(`off-topic and mixed request rejected: ${message}`, async () => {

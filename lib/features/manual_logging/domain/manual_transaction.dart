@@ -29,6 +29,7 @@ class LogCategory {
 
 class ManualTransaction {
   const ManualTransaction({
+    this.id,
     required this.type,
     required this.date,
     required this.amount,
@@ -39,6 +40,7 @@ class ManualTransaction {
     this.isPersonal = true,
   });
 
+  final String? id;
   final TransactionType type;
   final DateTime date;
 

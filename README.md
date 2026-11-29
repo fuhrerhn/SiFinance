@@ -13,7 +13,7 @@ Repositori ini berisi pengembangan aplikasi Flutter berdasarkan [prototipe desai
 | **Dashboard** | Total pengeluaran, tren dan rata-rata enam bulan, pembagian per kategori, dan filter periode. |
 | **Catat** | Formulir pemasukan dan pengeluaran. Simpan transaksi untuk memperbarui Dashboard dan penggunaan Budget. |
 | **Budget** | Tambah dan edit anggaran bulanan per kategori. Kartu menampilkan batas, pemakaian, sisa, dan persentase. |
-| **AI Chat** | Percakapan keuangan, pertanyaan cepat, dan lampiran gambar. Memakai respons demo jika server AI belum dikonfigurasi. |
+| **AI Chat** | Percakapan keuangan, pertanyaan cepat, dan lampiran gambar. Saat pengguna masuk, AI membaca transaksi dan budget milik akun itu saja. Memakai respons demo jika server AI belum dikonfigurasi. |
 | **Transaksi** | Riwayat transaksi masih dalam pengembangan. Menu menampilkan pemberitahuan. |
 
 ## Teknologi
@@ -125,7 +125,9 @@ Android Emulator menggunakan `--dart-define=API_BASE_URL=http://10.0.2.2:8080`. 
 
 Backend memakai `gemini-3.5-flash-lite` dan free tier mengikuti kuota project Google. Nama model dapat diatur melalui `GEMINI_MODEL`. API key disimpan di server. Pemeriksaan topik dilakukan sebelum membuat jawaban dan sekali lagi sebelum jawaban ditampilkan. Respons pemeriksaan yang tidak valid menghasilkan penolakan tetap. Satu percakapan yang lolos memerlukan tiga panggilan model.
 
-Konteks produk dari laporan tersedia pada `server/context.md`. Data transaksi akun belum terhubung. Pengguna dapat mengirimkan angka dan gambar transaksi untuk analisis. Chat tersimpan selama halaman terbuka. Mode demo menggunakan respons tetap. Perilaku model nyata memerlukan pengujian dengan API key aktif, dan pemeriksaan model bersifat probabilistik.
+Konteks produk dari laporan tersedia pada `server/context.md`.
+
+Jika pengguna sudah masuk, aplikasi mengirim token sesi Supabase ke server. Server memeriksa token itu ke Supabase Auth, lalu membaca `transaksi` enam bulan kalender terakhir dan `budget` aktif dengan token yang sama. RLS membatasi baris ke pemilik akun, dan server juga memfilter `user_id` hasil verifikasi. Server tidak memakai service-role key dan tidak menerima `user_id` dari aplikasi, sehingga AI hanya menerima ringkasan data milik akun tersebut. Ringkasan ini dikirim ke Gemini bersama pertanyaan. Server harus memiliki `SUPABASE_URL` dan `SUPABASE_PUBLISHABLE_KEY` di `server/.env`. Tanpa sesi, misalnya pada mode `CHAT_ONLY`, AI Chat berjalan tanpa data akun. Pengguna dapat mengirimkan angka dan gambar transaksi untuk analisis. Chat tersimpan selama halaman terbuka. Mode demo menggunakan respons tetap. Perilaku model nyata memerlukan pengujian dengan API key aktif, dan pemeriksaan model bersifat probabilistik.
 
 Gambar yang didukung adalah JPG, PNG, dan WebP dengan ukuran maksimal 4 MB. Ketersediaan kamera mengikuti platform. Riwayat yang dikirim pada pertanyaan lanjutan berisi teks. Lampirkan kembali gambar untuk analisis ulang.
 
@@ -136,6 +138,28 @@ flutter test
 cd server
 npm test
 ```
+
+### Voice Logging
+
+Untuk memproses dan menyimpan rekaman, isi `SUPABASE_URL` dan
+`SUPABASE_PUBLISHABLE_KEY` di `server/.env` dengan nilai dari proyek yang juga
+dipakai Flutter. Jalankan server dengan `npm start` dari direktori `server`.
+Jalankan aplikasi lengkap agar pengguna dapat masuk dengan akun Supabase.
+
+```bash
+flutter run -d chrome --web-port 5173 --dart-define-from-file=config/supabase.json --dart-define=API_BASE_URL=http://localhost:8080
+```
+
+Dari **AI Chat**, ketuk ikon mikrofon, rekam satu transaksi, lalu pilih
+**Proses suara dengan Gemini**. Gemini menerima audio dan mengembalikan
+transkrip serta rincian transaksi. Periksa hasilnya sebelum memilih
+**Simpan transaksi**. Misalnya, ucapan “I just bought naspad 10k” menjadi
+pengeluaran Rp10.000 untuk kategori Makanan.
+
+Transaksi disimpan sebagai transaksi pribadi milik akun yang sedang masuk.
+PostgreSQL mengisi `created_at` dan `updated_at`. Tanggal transaksi memakai
+tanggal yang diucapkan atau hari ini bila tanggal tidak disebut. Rekaman
+sementara dihapus saat layar ditutup. Mikrofon web memerlukan localhost atau HTTPS.
 
 ## Struktur Proyek
 Struktur proyek mencakup aplikasi Flutter dan modul AI Chat pada `lib/features/chat/`, aset pada `assets/`, serta backend pada `server/`.
@@ -156,7 +180,7 @@ Direktori platform lain mungkin tersedia, tergantung platform yang diaktifkan sa
 - Menghubungkan ringkasan Beranda dengan saldo, transaksi terakhir, dan anggaran akun.
 - Menambahkan riwayat transaksi dan pencatatan melalui perintah suara.
 - Menambahkan Family Group dan pengaturan privasi dari antarmuka.
-- Menghubungkan AI Chat dengan data akun dan penyimpanan riwayat percakapan.
+- Menyimpan riwayat percakapan AI Chat ke database.
 
 ## Referensi Desain
 Pengembangan aplikasi mengacu pada prototipe desain SiFinance.

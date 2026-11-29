@@ -5,14 +5,24 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:image_picker/image_picker.dart';
 
+import '../../voice_logging/data/voice_logging_service.dart';
+import '../../voice_logging/presentation/voice_logging_page.dart';
 import '../data/chat_service.dart';
 import '../domain/chat_message.dart';
 import 'chat_widgets.dart';
 
 class ChatPage extends StatefulWidget {
-  const ChatPage({super.key, required this.service, this.onBack});
+  const ChatPage({
+    super.key,
+    required this.service,
+    this.onBack,
+    this.voiceLogging,
+    this.onTransactionSaved,
+  });
   final ChatService service;
   final VoidCallback? onBack;
+  final VoiceLoggingService? voiceLogging;
+  final VoidCallback? onTransactionSaved;
 
   @override
   State<ChatPage> createState() => _ChatPageState();
@@ -264,7 +274,19 @@ class _ChatPageState extends State<ChatPage> {
     super.dispose();
   }
 
-  Widget? _composerAction() {
+  void _openVoiceLogging() {
+    _focus.unfocus();
+    Navigator.of(context).push<void>(
+      MaterialPageRoute(
+        builder: (_) => VoiceLoggingPage(
+          service: widget.voiceLogging,
+          onSaved: widget.onTransactionSaved,
+        ),
+      ),
+    );
+  }
+
+  Widget _composerAction() {
     if (_sending) {
       return Semantics(
         label: 'Sedang berpikir',
@@ -279,7 +301,13 @@ class _ChatPageState extends State<ChatPage> {
         ),
       );
     }
-    if (_text.text.trim().isEmpty && _attachment == null) return null;
+    if (_text.text.trim().isEmpty && _attachment == null) {
+      return IconButton(
+        tooltip: 'Buka Voice Logging',
+        onPressed: _openVoiceLogging,
+        icon: const Icon(Icons.mic_none, color: chatInk, size: 20),
+      );
+    }
     return IconButton(
       tooltip: 'Kirim pesan',
       onPressed: () => _send(),
@@ -322,9 +350,7 @@ class _ChatPageState extends State<ChatPage> {
                                     if (Navigator.of(context).canPop()) {
                                       Navigator.of(context).pop();
                                     } else {
-                                      _notice(
-                                        'Anda berada di halaman utama AI Chat.',
-                                      );
+                                      _openVoiceLogging();
                                     }
                                   },
                               icon: const DesignIcon('arrow-left'),

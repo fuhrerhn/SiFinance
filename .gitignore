@@ -53,3 +53,6 @@ server/.env
 # Local Supabase build configuration
 /config/supabase.json
 /config/supabase.*.local.json
+
+CLAUDE.md
+/android/build/

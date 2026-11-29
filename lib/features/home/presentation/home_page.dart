@@ -10,6 +10,7 @@ import '../../dashboard/data/dashboard_repository.dart';
 import '../../dashboard/presentation/dashboard_page.dart';
 import '../../manual_logging/data/manual_logging_repository.dart';
 import '../../manual_logging/presentation/manual_logging_page.dart';
+import '../../voice_logging/data/voice_logging_service.dart';
 import '../demo_finance.dart';
 
 class HomePage extends StatefulWidget {
@@ -20,6 +21,7 @@ class HomePage extends StatefulWidget {
     this.dashboardRepository,
     this.budgetRepository,
     this.manualLoggingRepository,
+    this.voiceLogging,
     this.onSignOut,
   });
 
@@ -28,6 +30,7 @@ class HomePage extends StatefulWidget {
   final DashboardRepository? dashboardRepository;
   final BudgetRepository? budgetRepository;
   final ManualLoggingRepository? manualLoggingRepository;
+  final VoiceLoggingService? voiceLogging;
   final Future<void> Function()? onSignOut;
 
   @override
@@ -42,6 +45,10 @@ class _HomePageState extends State<HomePage> {
   int _transactionRevision = 0;
   bool _signingOut = false;
 
+  void _refreshTransactions() {
+    if (mounted) setState(() => _transactionRevision++);
+  }
+
   void _onNavTapped(int index) {
     FocusScope.of(context).unfocus();
     if (index == 2) {
@@ -49,9 +56,7 @@ class _HomePageState extends State<HomePage> {
         MaterialPageRoute<void>(
           builder: (_) => ManualLoggingPage(
             repository: widget.manualLoggingRepository ?? _demo,
-            onSaved: () {
-              if (mounted) setState(() => _transactionRevision++);
-            },
+            onSaved: _refreshTransactions,
           ),
         ),
       );
@@ -120,7 +125,12 @@ class _HomePageState extends State<HomePage> {
             const SizedBox.shrink(),
           const SizedBox.shrink(),
           if (_openedTabs.contains(5))
-            ChatPage(service: _chatService, onBack: () => _onNavTapped(0))
+            ChatPage(
+              service: _chatService,
+              voiceLogging: widget.voiceLogging,
+              onTransactionSaved: _refreshTransactions,
+              onBack: () => _onNavTapped(0),
+            )
           else
             const SizedBox.shrink(),
         ],

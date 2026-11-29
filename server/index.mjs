@@ -1,7 +1,9 @@
 import { createServer } from 'node:http';
 import { pathToFileURL } from 'node:url';
 
-import { ApiError, createFinanceAssistant } from './ai.mjs';
+import { createAccountContextLoader } from './account.mjs';
+import { ApiError, createFinanceAssistant, createGeminiGenerator } from './ai.mjs';
+import { createVoiceAssistant, createVoiceAuthorizer } from './voice.mjs';
 
 function allowedOrigin(origin, allowedOrigins) {
   if (!origin) return true;
@@ -29,6 +31,20 @@ export function createApp({
     apiKey: process.env.GEMINI_API_KEY,
     model: process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite',
   }),
+  parseVoice = createVoiceAssistant({
+    generate: createGeminiGenerator({
+      apiKey: process.env.GEMINI_API_KEY,
+      model: process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite',
+    }),
+    authorize: createVoiceAuthorizer({
+      url: process.env.SUPABASE_URL,
+      publishableKey: process.env.SUPABASE_PUBLISHABLE_KEY,
+    }),
+  }),
+  loadAccount = createAccountContextLoader({
+    url: process.env.SUPABASE_URL,
+    publishableKey: process.env.SUPABASE_PUBLISHABLE_KEY,
+  }),
   allowedOrigins = (process.env.ALLOWED_ORIGINS || '').split(',').map(value => value.trim()),
 } = {}) {
   const clients = new Map();
@@ -44,11 +60,12 @@ export function createApp({
     };
     if (!allowedOrigin(origin, allowedOrigins)) return send(403, { error: 'Origin tidak diizinkan.' });
     if (origin) response.setHeader('Access-Control-Allow-Origin', origin);
-    response.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+    response.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
     response.setHeader('Access-Control-Allow-Methods', 'POST, GET, OPTIONS');
     if (request.method === 'OPTIONS') { response.writeHead(204); response.end(); return; }
     if (request.url === '/health' && request.method === 'GET') return send(200, { status: 'ok' });
-    if (request.url !== '/api/chat') return send(404, { error: 'Endpoint tidak ditemukan.' });
+    const isVoice = request.url === '/api/voice';
+    if (!isVoice && request.url !== '/api/chat') return send(404, { error: 'Endpoint tidak ditemukan.' });
     if (request.method !== 'POST') return send(405, { error: 'Gunakan POST.' });
     const contentType = request.headers['content-type']?.split(';')[0].trim().toLowerCase();
     if (contentType !== 'application/json') {
@@ -69,7 +86,12 @@ export function createApp({
     client.count++;
     client.active++;
     try {
-      send(200, await answer(await readBody(request)));
+      const body = await readBody(request);
+      const { authorization } = request.headers;
+      const result = isVoice
+        ? await parseVoice(body, authorization)
+        : await answer(body, () => loadAccount(authorization));
+      send(200, result);
     } catch (error) {
       send(error instanceof ApiError ? error.status : 500, {
         error: error instanceof ApiError ? error.message : 'Layanan AI sedang bermasalah.',
