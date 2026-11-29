@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../dashboard/presentation/widgets/dashboard_formats.dart';
+import 'design_styles.dart';
 
 /// Batas 12 digit supaya muat di kolom numeric(14,2).
 const _maxDigits = 12;
@@ -50,16 +51,21 @@ class AmountInput extends StatelessWidget {
       inputFormatters: [RupiahInputFormatter()],
       onChanged: (text) => onChanged(amountFromText(text)),
       style: theme.textTheme.headlineMedium?.copyWith(
+        fontSize: 32,
         fontWeight: FontWeight.w700,
-        color: const Color(0xFF101828),
+        color: textDark,
       ),
       decoration: InputDecoration(
         hintText: 'Rp0',
         hintStyle: theme.textTheme.headlineMedium?.copyWith(
+          fontSize: 32,
           fontWeight: FontWeight.w700,
-          color: const Color(0xFF98A2B3),
+          color: textHint,
         ),
+        filled: false,
         border: InputBorder.none,
+        enabledBorder: InputBorder.none,
+        focusedBorder: InputBorder.none,
       ),
     );
   }

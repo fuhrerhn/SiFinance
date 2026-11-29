@@ -36,7 +36,7 @@ class ManualTransaction {
     this.paymentAccount,
     this.location,
     this.description,
-    this.isPersonal = true,
+    this.isPersonal = false,
   });
 
   final TransactionType type;
