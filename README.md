@@ -9,12 +9,12 @@ Repositori ini berisi pengembangan aplikasi Flutter berdasarkan [prototipe desai
 
 | Menu | Implementasi |
 | --- | --- |
-| **Beranda** | Halaman utama setelah autentikasi atau masuk ke mode demo. Mode Supabase menyediakan akses cepat ke Dashboard Personal dan Budget. Mode demo menampilkan contoh ringkasan berlabel. |
+| **Beranda** | Ringkasan sisa keuangan, pemasukan/pengeluaran bulan berjalan, budget, dan transaksi terakhir dari repository yang sama dengan Dashboard, Budget, dan Transaksi. Setelah transaksi disimpan lewat **Catat**, Beranda langsung memuat ulang. Mode Supabase juga menyediakan akses cepat ke Dashboard Personal dan Budget. |
 | **Dashboard** | Total pengeluaran, tren dan rata-rata enam bulan, pembagian per kategori, dan filter periode. |
-| **Catat** | Formulir pemasukan dan pengeluaran. Simpan transaksi untuk memperbarui Dashboard dan penggunaan Budget. |
+| **Catat** | Formulir pemasukan dan pengeluaran. Penyimpanan memuat ulang Beranda, Dashboard, Budget, dan Histori Transaksi yang sudah dibuka. |
 | **Budget** | Tambah dan edit anggaran bulanan per kategori. Kartu menampilkan batas, pemakaian, sisa, dan persentase. |
-| **AI Chat** | Percakapan keuangan, pertanyaan cepat, dan lampiran gambar. Memakai respons demo jika server AI belum dikonfigurasi. |
-| **Transaksi** | Riwayat transaksi masih dalam pengembangan. Menu menampilkan pemberitahuan. |
+| **Transaksi** | Histori pemasukan dan pengeluaran, dikelompokkan per hari, dengan filter rentang tanggal dan kategori. |
+| **AI Chat** | Percakapan keuangan, pertanyaan cepat, dan lampiran gambar. Buka lewat **Catat → Catat Menggunakan AI**. Memakai respons demo jika server AI belum dikonfigurasi. |
 
 ## Teknologi
 
@@ -27,7 +27,7 @@ AI Chat menggunakan HTTP, flutter_svg, image_picker, dan file_selector. Backend 
 ## Memulai
 ### Prasyarat
 - [Flutter SDK](https://docs.flutter.dev/get-started/install) sudah terpasang dan dikonfigurasi.
-- Flutter 3.47+ dengan Dart 3.13+. Batas minimum Dart disesuaikan dengan kode AI Chat dan SDK pengembangan yang tersedia.
+- Flutter minimal 3.47.0 dengan Dart sesuai batas `^3.13.0` di `pubspec.yaml`.
 - Perangkat, emulator, atau browser yang mendukung Flutter.
 
 Periksa lingkungan pengembangan:
@@ -37,7 +37,7 @@ flutter doctor
 
 ### Instalasi
 ```bash
-git clone https://github.com/b4r1e/SIfinance.git sifinance/
+git clone https://github.com/fuhrerhn/SiFinance.git sifinance
 cd sifinance
 flutter pub get
 ```
@@ -49,7 +49,7 @@ flutter pub get
 flutter run -d web-server
 ```
 
-Buka alamat yang dicetak Flutter. Alurnya dimulai dari splash dan onboarding, lalu formulir demo dan Beranda. Formulir demo menyimulasikan masuk dan pendaftaran. Anggaran serta transaksi baru tersimpan dalam memori selama Beranda terbuka. Data demo akan kembali kosong setelah keluar atau memuat ulang aplikasi.
+Buka alamat yang dicetak Flutter. Alurnya dimulai dari splash dan onboarding, lalu formulir demo dan Beranda. Formulir demo menyimulasikan masuk dan pendaftaran. Data keuangan yang dibuat selama sesi demo tersimpan dalam memori dan dapat dilihat di Dashboard, Budget, dan Transaksi. **Transaksi mode demo tidak dikirim ke Supabase** dan hilang saat pengguna keluar atau memuat ulang aplikasi. Beranda menampilkan pemberitahuan mode demo agar data tidak disangka tersimpan ke server.
 
 ### Mode Supabase di browser
 
@@ -61,9 +61,11 @@ Buka alamat yang dicetak Flutter. Alurnya dimulai dari splash dan onboarding, la
 flutter run -d web-server --web-hostname 127.0.0.1 --web-port 5173 --dart-define-from-file=config/supabase.json
 ```
 
+Tanpa `--dart-define-from-file=config/supabase.json`, aplikasi berjalan dalam mode demo walaupun berkas konfigurasi tersedia. Dalam mode itu, tabel `transaksi` di Supabase tidak akan bertambah.
+
 Setelah splash dan onboarding, pilih **Masuk** atau **Daftar** jika sesi belum tersedia. Jika browser masih menyimpan sesi Supabase untuk origin tersebut, tombol **Lanjut** langsung membuka Beranda. Gunakan tombol keluar di Beranda untuk mengakhiri sesi. Pendaftaran hosted mengikuti pengaturan konfirmasi email proyek. Autentikasi yang terintegrasi menggunakan email dan kata sandi.
 
-Dashboard, Catat, dan Budget menggunakan data Supabase milik akun yang masuk. Di **Budget**, gunakan **Tambah** untuk memilih kategori, menetapkan batas, dan memilih periode **Setiap Bulan**. Pemakaian dihitung dari pengeluaran kategori tersebut pada bulan berjalan. Grafik Dashboard selalu menampilkan enam bulan kalender terakhir, sedangkan filter mengubah total dan pembagian kategori.
+Dashboard, Catat, Budget, dan Transaksi menggunakan data Supabase milik akun yang masuk. Di **Budget**, gunakan tombol **Tambah** untuk memilih kategori, menetapkan batas, dan memilih periode **Setiap Bulan**. Pemakaian dihitung dari pengeluaran kategori tersebut pada bulan berjalan. Grafik Dashboard menampilkan enam bulan kalender terakhir, sedangkan filter mengubah total dan pembagian kategori. Di **Transaksi**, pengguna dapat menarik daftar untuk memuat ulang atau memilih **Muat lebih banyak** untuk melihat halaman berikutnya.
 
 Untuk Android Emulator dengan Supabase lokal, gunakan URL `http://10.0.2.2:54321`. Pada seed lokal, akun `demo-a@example.com` dan `demo-b@example.com` memakai kata sandi `SiFinanceDemo123!`. Total pengeluaran bulan berjalan masing-masing Rp1.250.000 dan Rp875.000.
 
@@ -81,7 +83,9 @@ Untuk Supabase hosted, terapkan seluruh migrasi ke proyek tujuan dan pastikan Da
 | `sesi_ai_chatbot` | `sesi_id` dan `akun_id` bertipe UUID, serta `waktu_mulai` bertipe `timestamptz`. |
 | `chat` | ID dan FK sesi bertipe UUID, `waktu_kirim` bertipe `timestamptz`, serta `pesan`, `lampiran` opsional, dan `pengirim`. |
 
-Seed lokal mengisi dua akun, sembilan transaksi, dua anggaran, satu grup keluarga, dua sesi AI, dan tiga pesan. Grup dan riwayat chat tersedia di database. Tab AI Chat yang ada masih menyimpan percakapan selama halaman terbuka, dan transaksi pribadi hanya terlihat oleh pemiliknya.
+Migrasi `20261129120000_kategori_sesuai_figma.sql` menyelaraskan kategori aktif pengeluaran dengan desain Manual Logging. Belanja, Hiburan, dan Kesehatan dinonaktifkan dengan tetap mempertahankan referensi transaksi dan anggaran lama.
+
+Seed lokal mengisi dua akun, sembilan transaksi, dua anggaran, satu grup keluarga, dua sesi AI, dan tiga pesan. Akses transaksi dibatasi pada pemilik akun. Halaman AI Chat menyimpan percakapan dalam memori selama halaman terbuka.
 
 Jalankan verifikasi berikut saat stack lokal aktif.
 
@@ -91,7 +95,7 @@ flutter test
 supabase db lint --schema public,private --fail-on warning
 supabase test db
 flutter test test/supabase_integration_test.dart \
-  --dart-define-from-file=config/supabase.colima.local.json \
+  --dart-define-from-file=config/supabase.json \
   --dart-define=RUN_SUPABASE_INTEGRATION=true
 ```
 
@@ -103,14 +107,19 @@ python3 scripts/generate_supabase_types.py postgresql://postgres:postgres@127.0.
 
 ### AI Chat
 Tampilan meliputi sapaan, empat balasan cepat, bubble pesan, avatar, waktu pesan, menu lampiran, preview gambar, retry, dan reset percakapan. Font Poppins dan aset Figma disimpan di `assets/`. Kode halaman tersedia di `lib/features/chat/`.
-AI Chat tersedia dari navigasi bawah Beranda. Untuk membuka AI Chat saja, gunakan mode pengembangan berikut. Mode demo menampilkan balasan contoh saat `API_BASE_URL` kosong.
+Buka **Catat → Catat Menggunakan AI**. Tombol kembali membawa pengguna ke formulir yang sedang diisi. Untuk membuka AI Chat saja, gunakan mode pengembangan berikut. Mode demo menampilkan balasan contoh saat `API_BASE_URL` kosong.
 ```bash
 flutter run -d chrome --dart-define=CHAT_ONLY=true
 ```
 
 Untuk memakai model AI, gunakan Node.js 22+, buat API key pada Google AI Studio, lalu salin konfigurasi berikut dan isi `GEMINI_API_KEY` di `server/.env`.
-```powershell
-Copy-Item server/.env.example server/.env
+```bash
+cp server/.env.example server/.env
+```
+
+Setelah mengisi kunci, jalankan server dari direktori `server/`.
+
+```bash
 cd server
 npm start
 ```
@@ -138,23 +147,24 @@ npm test
 ```
 
 ## Struktur Proyek
-Struktur proyek mencakup aplikasi Flutter dan modul AI Chat pada `lib/features/chat/`, aset pada `assets/`, serta backend pada `server/`.
 ```text
 sifinance/
-├── android/          # Konfigurasi platform Android
-├── ios/              # Konfigurasi platform iOS
+├── assets/           # Font, ikon, dan ilustrasi
+├── config/           # Templat konfigurasi Supabase
 ├── lib/
-│   └── main.dart     # Titik masuk aplikasi
-├── test/              # Pengujian otomatis
-├── pubspec.yaml      # Dependensi dan metadata proyek
-└── README.md
+│   ├── main.dart     # Titik masuk aplikasi
+│   ├── core/         # Navigasi dan klien Supabase
+│   └── features/     # Modul aplikasi, termasuk histori dan AI Chat
+├── server/           # API AI Chat dan tes Node.js
+├── supabase/         # Konfigurasi, migrasi, seed, dan tes SQL
+├── test/             # Tes Flutter
+└── pubspec.yaml      # Dependensi dan metadata proyek
 ```
-Direktori platform lain mungkin tersedia, tergantung platform yang diaktifkan saat proyek dibuat.
+Konfigurasi target tersedia di `android/`, `ios/`, `web/`, `linux/`, `macos/`, dan `windows/`.
 
 ## Rencana Pengembangan
 
-- Menghubungkan ringkasan Beranda dengan saldo, transaksi terakhir, dan anggaran akun.
-- Menambahkan riwayat transaksi dan pencatatan melalui perintah suara.
+- Menambahkan pencatatan melalui perintah suara.
 - Menambahkan Family Group dan pengaturan privasi dari antarmuka.
 - Menghubungkan AI Chat dengan data akun dan penyimpanan riwayat percakapan.
 
@@ -169,4 +179,3 @@ Pengembangan aplikasi mengacu pada prototipe desain SiFinance.
 - Figma: https://www.figma.com/design/i80Wqb7FH7h5xENDJIqadd/Workspace?node-id=651-11523
 - Logbook: https://docs.google.com/spreadsheets/d/1j2anqDvT69hO2wmlaCmWk45P5Fl-iSF7MAmQIiyRJ2k/edit?gid=179656092#gid=179656092
 - ProposalSifinance: https://docs.google.com/document/d/1TwlXNP-6PDe-9W5qGp9p6KpwvoDlnpAWJMJwtfQgt64/edit?usp=sharing
-
