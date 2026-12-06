@@ -39,6 +39,12 @@ class AuthRepository {
 
 String authErrorMessage(Object error) {
   if (error is AuthException) {
+    // The API gateway rejects a wrong or revoked publishable key with a 401
+    // that has no Auth error code.
+    if (error.code == null && error.statusCode == '401') {
+      return 'Kunci API Supabase tidak valid. Periksa SUPABASE_PUBLISHABLE_KEY '
+          'di konfigurasi aplikasi.';
+    }
     return switch (error.code) {
       'user_already_exists' ||
       'email_exists' => 'Email sudah terdaftar. Silakan masuk.',

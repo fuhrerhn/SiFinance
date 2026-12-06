@@ -17,6 +17,7 @@ import '../../histori_transaksi/presentation/histori_transaksi_page.dart';
 import '../../histori_transaksi/presentation/widgets/history_transaction_tile.dart';
 import '../../manual_logging/data/manual_logging_repository.dart';
 import '../../manual_logging/presentation/manual_logging_page.dart';
+import '../../voice_logging/data/voice_logging_service.dart';
 import '../demo_finance.dart';
 import '../domain/home_snapshot.dart';
 import 'home_controller.dart';
@@ -68,6 +69,7 @@ class HomePage extends StatefulWidget {
     this.budgetRepository,
     this.historiTransaksiRepository,
     this.manualLoggingRepository,
+    this.voiceLogging,
     this.onSignOut,
   });
 
@@ -77,6 +79,7 @@ class HomePage extends StatefulWidget {
   final BudgetRepository? budgetRepository;
   final HistoriTransaksiRepository? historiTransaksiRepository;
   final ManualLoggingRepository? manualLoggingRepository;
+  final VoiceLoggingService? voiceLogging;
   final Future<void> Function()? onSignOut;
 
   @override
@@ -153,6 +156,8 @@ class _HomePageState extends State<HomePage> {
       MaterialPageRoute<void>(
         builder: (chatContext) => ChatPage(
           service: _chatService,
+          voiceLogging: widget.voiceLogging,
+          onTransactionSaved: _onTransactionSaved,
           onBack: () => Navigator.of(chatContext).pop(),
         ),
       ),

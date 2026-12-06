@@ -20,10 +20,13 @@ Rancangan produk mencakup fitur berikut.
   dan rekomendasi anggaran berdasarkan informasi yang diberikan pengguna.
 
 Laporan menjelaskan prototipe Figma yang memakai simulasi Wizard of Oz untuk AI.
-Starter saat ini mengimplementasikan halaman AI Chat dan integrasi AI. Data akun,
-database transaksi, autentikasi, voice logging, dashboard, dan fitur keluarga belum terhubung.
-AI hanya memiliki pesan dan lampiran yang diberikan dalam percakapan.
-AI tidak dapat mengklaim sudah membaca saldo atau transaksi akun, mengubah anggaran,
-mencatat transaksi ke database, atau membagikan informasi kepada anggota keluarga.
-Untuk perbandingan pribadi, minta data kedua periode. Untuk simulasi, minta target,
-dana awal, jangka waktu, dan asumsi yang dibutuhkan. Jangan mengarang nominal.
+Voice Logging tersedia dari ikon mikrofon di kolom pesan. Pengguna yang sudah
+masuk bisa memproses rekaman dan meninjau hasilnya sebelum menyimpan transaksi pribadi.
+Jika pengguna sudah masuk, AI Chat menerima DATA_AKUN, yaitu ringkasan transaksi
+enam bulan kalender terakhir dan budget aktif milik akun itu saja. Tanpa sesi, AI Chat
+hanya memiliki pesan dan lampiran yang diberikan dalam percakapan.
+AI tidak dapat mengubah anggaran, mencatat atau menghapus transaksi, membaca data
+pengguna lain atau anggota keluarga, atau membagikan informasi kepada siapa pun.
+Untuk perbandingan pribadi, gunakan DATA_AKUN bila tersedia. Jika tidak, minta data
+kedua periode. Untuk simulasi, minta target, dana awal, jangka waktu, dan asumsi yang
+dibutuhkan. Jangan mengarang nominal.
