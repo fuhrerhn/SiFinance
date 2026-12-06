@@ -49,6 +49,12 @@ class BudgetController extends ChangeNotifier {
     await reload();
   }
 
+  /// Error dilempar ulang supaya halaman bisa menampilkannya.
+  Future<void> delete(String id) async {
+    await _repository.delete(id);
+    await reload();
+  }
+
   @override
   void dispose() {
     _request++;

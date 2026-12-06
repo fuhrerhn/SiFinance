@@ -25,7 +25,9 @@ class SupabaseManualLoggingRepository implements ManualLoggingRepository {
 
   @override
   Future<void> save(ManualTransaction transaction) async {
-    await client.from(TransaksiRow.table).insert({
+    final id = transaction.id;
+    final payload = {
+      'id': ?id,
       'user_id': userId,
       'category_id': transaction.category.id,
       'type': transaction.type.value,
@@ -35,7 +37,21 @@ class SupabaseManualLoggingRepository implements ManualLoggingRepository {
       'location': transaction.location,
       'payment_account': transaction.paymentAccount,
       'transaksi_pribadi': transaction.isPersonal,
-    });
+    };
+    final table = client.from(TransaksiRow.table);
+    if (id == null) {
+      // Meminta baris yang baru dibuat memastikan transaksi benar-benar masuk
+      // ke tabel `transaksi`. Tanpa ini, kegagalan RLS/kolom bisa terlihat
+      // seperti berhasil karena tidak ada respons yang diperiksa.
+      final inserted = await table.insert(payload).select('id');
+      if (inserted.isEmpty) {
+        throw StateError(
+          'Transaksi tidak tersimpan di Supabase. Periksa sesi login dan RLS.',
+        );
+      }
+    } else {
+      await table.upsert(payload, onConflict: 'id', ignoreDuplicates: true);
+    }
   }
 }
 

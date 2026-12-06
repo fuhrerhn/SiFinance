@@ -11,6 +11,7 @@
 .svn/
 .swiftpm/
 migrate_working_dir/
+BAB-3-SIFinance.md
 
 # IntelliJ related
 *.iml
@@ -53,3 +54,6 @@ server/.env
 # Local Supabase build configuration
 /config/supabase.json
 /config/supabase.*.local.json
+
+CLAUDE.md
+/android/build/

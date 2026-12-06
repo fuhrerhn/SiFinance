@@ -12,7 +12,9 @@ class BudgetDateRange {
 
 /// Nilai [dbValue] harus sama dengan isi kolom `budget.period_type`.
 enum BudgetPeriod {
-  monthly(dbValue: 'monthly', label: 'Setiap Bulan');
+  weekly(dbValue: 'weekly', label: 'Setiap Minggu'),
+  monthly(dbValue: 'monthly', label: 'Setiap Bulan'),
+  yearly(dbValue: 'yearly', label: 'Setiap Tahun');
 
   const BudgetPeriod({required this.dbValue, required this.label});
 
@@ -25,12 +27,30 @@ enum BudgetPeriod {
   );
 
   /// Rentang tanggal periode yang memuat [date].
+  /// Minggu dihitung Senin sampai Minggu.
   BudgetDateRange rangeFor(DateTime date) {
     switch (this) {
+      case BudgetPeriod.weekly:
+        {
+          final start = DateTime(
+            date.year,
+            date.month,
+            date.day - (date.weekday - 1),
+          );
+          return BudgetDateRange(
+            start,
+            DateTime(start.year, start.month, start.day + 6),
+          );
+        }
       case BudgetPeriod.monthly:
         return BudgetDateRange(
           DateTime(date.year, date.month, 1),
           DateTime(date.year, date.month + 1, 0),
+        );
+      case BudgetPeriod.yearly:
+        return BudgetDateRange(
+          DateTime(date.year, 1, 1),
+          DateTime(date.year, 12, 31),
         );
     }
   }

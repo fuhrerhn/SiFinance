@@ -154,6 +154,25 @@ void main() {
     service.close();
   });
 
+  test('API client sends the session token only when signed in', () async {
+    final headers = <String?>[];
+    final client = MockClient((request) async {
+      headers.add(request.headers['Authorization']);
+      return http.Response(jsonEncode({'reply': 'Oke.'}), 200);
+    });
+    await ApiChatService(
+      baseUrl: 'http://localhost:8080',
+      client: client,
+      accessToken: () async => 'user-token',
+    ).reply(message: 'Pengeluaran saya?', history: []);
+    await ApiChatService(
+      baseUrl: 'http://localhost:8080',
+      client: client,
+      accessToken: () async => null,
+    ).reply(message: 'Pengeluaran saya?', history: []);
+    expect(headers, ['Bearer user-token', null]);
+  });
+
   test('demo rejects off-topic prompts containing finance keywords', () async {
     final reply = await DemoChatService().reply(
       message: 'SiFinance buat game ular',

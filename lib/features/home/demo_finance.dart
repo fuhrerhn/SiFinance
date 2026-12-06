@@ -54,8 +54,26 @@ class DemoFinance implements DashboardRepository, ManualLoggingRepository {
       iconName: 'family',
       colorHex: '#FFA42B',
     ),
+    LogCategory(
+      id: 8,
+      name: 'Belanja',
+      type: TransactionType.expense,
+      iconName: 'shopping_bag',
+      colorHex: '#9647D6',
+    ),
+    LogCategory(
+      id: 9,
+      name: 'Kesehatan',
+      type: TransactionType.expense,
+      iconName: 'medical_services',
+      colorHex: '#00C466',
+    ),
     LogCategory(id: 4, name: 'Gaji', type: TransactionType.income),
   ];
+
+  DemoFinance() {
+    _seedSampleTransactions();
+  }
 
   final _transactions = <ManualTransaction>[];
   late final BudgetRepository budgets = _DemoBudgetRepository(this);
@@ -64,6 +82,52 @@ class DemoFinance implements DashboardRepository, ManualLoggingRepository {
 
   @override
   Future<List<LogCategory>> loadCategories() async => categories;
+
+  /// Contoh transaksi supaya mode demo langsung memperlihatkan ringkasan.
+  /// Transaksi baru yang dicatat pengguna ditambahkan ke daftar yang sama,
+  /// jadi Beranda ikut berubah setelah penyimpanan.
+  void _seedSampleTransactions() {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    LogCategory byId(int id) => categories.firstWhere((c) => c.id == id);
+    _transactions.addAll([
+      ManualTransaction(
+        type: TransactionType.income,
+        date: today,
+        amount: 1920000,
+        category: byId(4),
+        description: 'Gaji bulan ini',
+      ),
+      ManualTransaction(
+        type: TransactionType.expense,
+        date: today,
+        amount: 750000,
+        category: byId(8),
+        description: 'Belanja bulanan',
+      ),
+      ManualTransaction(
+        type: TransactionType.expense,
+        date: today,
+        amount: 100000,
+        category: byId(1),
+        description: 'Beli ikan bakar',
+      ),
+      ManualTransaction(
+        type: TransactionType.expense,
+        date: today,
+        amount: 45000,
+        category: byId(9),
+        description: 'beli vitamin untuk immune',
+      ),
+      ManualTransaction(
+        type: TransactionType.expense,
+        date: today,
+        amount: 25000,
+        category: byId(2),
+        description: 'isi bensin motor',
+      ),
+    ]);
+  }
 
   @override
   Future<void> save(ManualTransaction transaction) async {
@@ -103,7 +167,12 @@ class _DemoBudgetRepository implements BudgetRepository {
   Future<List<BudgetCategory>> loadCategories() async => [
     for (final category in DemoFinance.categories)
       if (category.type == TransactionType.expense)
-        BudgetCategory(id: category.id, name: category.name),
+        BudgetCategory(
+          id: category.id,
+          name: category.name,
+          colorHex: category.colorHex,
+          iconName: category.iconName,
+        ),
   ];
 
   @override
@@ -142,6 +211,13 @@ class _DemoBudgetRepository implements BudgetRepository {
   Future<void> update(String id, BudgetInput input) async {
     if (!_inputs.containsKey(id)) throw StateError('Budget tidak ditemukan.');
     _inputs[id] = input;
+  }
+
+  @override
+  Future<void> delete(String id) async {
+    if (_inputs.remove(id) == null) {
+      throw StateError('Budget tidak ditemukan.');
+    }
   }
 }
 

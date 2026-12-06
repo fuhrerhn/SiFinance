@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../domain/chat_message.dart';
 
@@ -21,18 +22,42 @@ abstract class ChatService {
   void close() {}
 }
 
-ChatService createChatService() {
+/// Pass [supabase] so the AI server can read the signed-in user's own
+/// transactions and budgets. Without a session the chat runs without account data.
+ChatService createChatService({SupabaseClient? supabase}) {
   const baseUrl = String.fromEnvironment('API_BASE_URL');
-  return baseUrl.isEmpty ? DemoChatService() : ApiChatService(baseUrl: baseUrl);
+  if (baseUrl.isEmpty) return DemoChatService();
+  return ApiChatService(
+    baseUrl: baseUrl,
+    accessToken: supabase == null ? null : () => _accessToken(supabase),
+  );
+}
+
+Future<String?> _accessToken(SupabaseClient supabase) async {
+  final session = supabase.auth.currentSession;
+  if (session == null) return null;
+  if (!session.isExpired) return session.accessToken;
+  try {
+    final refreshed = await supabase.auth.refreshSession();
+    return refreshed.session?.accessToken ?? session.accessToken;
+  } catch (_) {
+    // The server answers 401 and the chat asks the user to sign in again.
+    return session.accessToken;
+  }
 }
 
 class ApiChatService extends ChatService {
-  ApiChatService({required String baseUrl, http.Client? client})
-    : _baseUrl = baseUrl.replaceFirst(RegExp(r'/+$'), ''),
-      _client = client ?? http.Client();
+  ApiChatService({
+    required String baseUrl,
+    http.Client? client,
+    Future<String?> Function()? accessToken,
+  }) : _baseUrl = baseUrl.replaceFirst(RegExp(r'/+$'), ''),
+       _client = client ?? http.Client(),
+       _accessToken = accessToken; // ignore: prefer_initializing_formals
 
   final String _baseUrl;
   final http.Client _client;
+  final Future<String?> Function()? _accessToken;
 
   @override
   bool get isDemo => false;
@@ -45,10 +70,15 @@ class ApiChatService extends ChatService {
   }) async {
     try {
       final recent = history.where((item) => !item.isError).toList();
+      final token = await _accessToken?.call();
       final response = await _client
           .post(
             Uri.parse('$_baseUrl/api/chat'),
-            headers: {'Content-Type': 'application/json'},
+            headers: {
+              'Content-Type': 'application/json',
+              if (token != null && token.isNotEmpty)
+                'Authorization': 'Bearer $token',
+            },
             body: jsonEncode({
               'message': message,
               'history': recent

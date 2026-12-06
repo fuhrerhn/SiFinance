@@ -6,16 +6,19 @@ import 'budget_controller.dart';
 import 'budget_form_page.dart';
 import 'widgets/budget_card.dart';
 import 'widgets/budget_state_views.dart';
+import 'widgets/delete_budget_dialog.dart';
 
 class BudgetPage extends StatefulWidget {
   const BudgetPage({
     super.key,
     required this.repository,
     this.transactionRevision = 0,
+    this.onBack,
   });
 
   final BudgetRepository repository;
   final int transactionRevision;
+  final VoidCallback? onBack;
 
   @override
   State<BudgetPage> createState() => _BudgetPageState();
@@ -60,6 +63,22 @@ class _BudgetPageState extends State<BudgetPage> {
     );
   }
 
+  Future<void> _confirmDelete(Budget budget) async {
+    final confirmed = await showDeleteBudgetDialog(context);
+    if (!confirmed || !mounted) return;
+    try {
+      await _controller.delete(budget.id);
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Budget dihapus.')));
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Budget gagal dihapus. Coba lagi.')),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
@@ -67,6 +86,10 @@ class _BudgetPageState extends State<BudgetPage> {
       backgroundColor: colors.surfaceContainerLowest,
       appBar: AppBar(
         centerTitle: true,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          onPressed: widget.onBack ?? () => Navigator.of(context).maybePop(),
+        ),
         title: const Text(
           'Budget',
           style: TextStyle(fontWeight: FontWeight.w700),
@@ -110,6 +133,7 @@ class _BudgetPageState extends State<BudgetPage> {
                   itemBuilder: (context, index) => BudgetCard(
                     budget: budgets[index],
                     onEdit: () => _openForm(budget: budgets[index]),
+                    onDelete: () => _confirmDelete(budgets[index]),
                   ),
                 ),
               ),

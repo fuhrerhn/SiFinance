@@ -146,8 +146,9 @@ class ManualLoggingController extends ChangeNotifier {
       _saving = false;
       notifyListeners();
       return true;
-    } catch (_) {
+    } catch (error) {
       _saving = false;
+      debugPrint('Gagal menyimpan transaksi: $error');
       _error = 'Gagal menyimpan transaksi. Coba lagi.';
       notifyListeners();
       return false;
