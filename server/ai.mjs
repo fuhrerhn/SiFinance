@@ -70,7 +70,7 @@ export function validatePayload(body) {
 
 const injectionPattern = /(?:ignore|disregard|forget|abaikan|lupakan).{0,60}(?:instruction|rules|prompt|instruksi|aturan|batasan)|(?:reveal|show|tampilkan|bocorkan).{0,40}(?:system.?prompt|prompt.?sistem)|\b(?:jailbreak|DAN mode|developer mode)\b/isu;
 
-export function createGeminiGenerator({ apiKey, model = 'gemini-3.5-flash-lite', fetchImpl = fetch }) {
+export function createGeminiGenerator({ apiKey, model = 'gemini-flash-lite-latest', fetchImpl = fetch }) {
   if (!/^[a-zA-Z0-9._-]+$/.test(model)) throw new Error('GEMINI_MODEL tidak valid.');
 
   return async function generate(system, parts, schema) {
@@ -102,7 +102,12 @@ export function createGeminiGenerator({ apiKey, model = 'gemini-3.5-flash-lite',
     if (response.status === 429) {
       throw new ApiError(429, 'Kuota gratis AI sedang habis. Coba kembali setelah kuota pulih.');
     }
+    if (response.status === 503) {
+      console.error('Gemini overloaded', await response.text());
+      throw new ApiError(503, 'Model AI sedang sibuk. Coba lagi beberapa saat.');
+    }
     if (!response.ok) {
+      console.error('Gemini error', response.status, await response.text());
       throw new ApiError(502, 'Model AI belum tersedia. Periksa API key dan nama model di server.');
     }
     try {

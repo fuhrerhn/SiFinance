@@ -29,12 +29,12 @@ async function readBody(request) {
 export function createApp({
   answer = createFinanceAssistant({
     apiKey: process.env.GEMINI_API_KEY,
-    model: process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite',
+    model: process.env.GEMINI_MODEL || 'gemini-flash-lite-latest',
   }),
   parseVoice = createVoiceAssistant({
     generate: createGeminiGenerator({
       apiKey: process.env.GEMINI_API_KEY,
-      model: process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite',
+      model: process.env.GEMINI_MODEL || 'gemini-flash-lite-latest',
     }),
     authorize: createVoiceAuthorizer({
       url: process.env.SUPABASE_URL,
