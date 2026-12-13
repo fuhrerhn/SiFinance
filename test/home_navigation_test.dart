@@ -99,6 +99,24 @@ void main() {
     await tester.tap(find.text('Beranda'));
     await tester.pumpAndSettle();
     expect(find.text('Hai Kamu!'), findsOneWidget);
+
+    // Tombol chat mengambang di Beranda.
+    await tester.tap(find.byTooltip('Buka AI Chat'));
+    await tester.pumpAndSettle();
+    expect(find.byType(ChatPage), findsOneWidget);
+    await tester.tap(find.byTooltip('Kembali'));
+    await tester.pumpAndSettle();
+    expect(find.text('Hai Kamu!'), findsOneWidget);
+
+    // Tombol chat mengambang di Manual Logging.
+    await tester.tap(find.text('Catat'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Buka AI Chat'));
+    await tester.pumpAndSettle();
+    expect(find.byType(ChatPage), findsOneWidget);
+    await tester.tap(find.byTooltip('Kembali'));
+    await tester.pumpAndSettle();
+    expect(find.byType(ManualLoggingPage), findsOneWidget);
   });
 
   testWidgets('Pendaftaran Supabase mengikuti sesi dan membuka Beranda', (

@@ -14,7 +14,7 @@ Repositori ini berisi pengembangan aplikasi Flutter berdasarkan [prototipe desai
 | **Catat** | Formulir pemasukan dan pengeluaran. Penyimpanan memuat ulang Beranda, Dashboard, Budget, dan Histori Transaksi yang sudah dibuka. |
 | **Budget** | Tambah dan edit anggaran bulanan per kategori. Kartu menampilkan batas, pemakaian, sisa, dan persentase. |
 | **Transaksi** | Histori pemasukan dan pengeluaran, dikelompokkan per hari, dengan filter rentang tanggal dan kategori. |
-| **AI Chat** | Percakapan keuangan, pertanyaan cepat, lampiran gambar, dan akses **Voice Logging**. Buka lewat **Catat → Catat Menggunakan AI**. Saat pengguna masuk, AI membaca transaksi dan budget milik akun itu saja. Memakai respons demo jika server AI belum dikonfigurasi. |
+| **AI Chat** | Percakapan keuangan, pertanyaan cepat, lampiran gambar, dan akses **Voice Logging**. Buka lewat tombol chat mengambang (`ChatFab`) di Beranda dan form Catat, atau **Catat → Catat Menggunakan AI**. Saat pengguna masuk, AI membaca transaksi dan budget milik akun itu saja. Memakai respons demo jika server AI belum dikonfigurasi. |
 
 ## Teknologi
 
@@ -107,7 +107,7 @@ python3 scripts/generate_supabase_types.py postgresql://postgres:postgres@127.0.
 
 ### AI Chat
 Tampilan meliputi sapaan, empat balasan cepat, bubble pesan, avatar, waktu pesan, menu lampiran, preview gambar, retry, dan reset percakapan. Font Poppins dan aset Figma disimpan di `assets/`. Kode halaman tersedia di `lib/features/chat/`.
-Buka **Catat → Catat Menggunakan AI**. Tombol kembali membawa pengguna ke formulir yang sedang diisi. Untuk membuka AI Chat saja, gunakan mode pengembangan berikut. Mode demo menampilkan balasan contoh saat `API_BASE_URL` kosong.
+Buka lewat tombol chat mengambang di Beranda dan form **Catat** (pada form, tombol hanya tampil bila callback AI tersedia dan papan ketik tertutup), atau **Catat → Catat Menggunakan AI**. Tombol kembali membawa pengguna ke formulir yang sedang diisi. Untuk membuka AI Chat saja, gunakan mode pengembangan berikut. Mode demo menampilkan balasan contoh saat `API_BASE_URL` kosong.
 ```bash
 flutter run -d chrome --dart-define=CHAT_ONLY=true
 ```
@@ -132,7 +132,7 @@ flutter run -d chrome --web-port 5173 --dart-define=CHAT_ONLY=true --dart-define
 
 Android Emulator menggunakan `--dart-define=API_BASE_URL=http://10.0.2.2:8080`. HTTP lokal diizinkan pada build debug Android. Konfigurasi Android menggunakan NDK `30.0.16248370` dan `kotlin.incremental=false` untuk mengatasi cache Kotlin lintas drive Windows.
 
-Backend memakai `gemini-3.5-flash-lite` dan free tier mengikuti kuota project Google. Nama model dapat diatur melalui `GEMINI_MODEL`. API key disimpan di server. Pemeriksaan topik dilakukan sebelum membuat jawaban dan sekali lagi sebelum jawaban ditampilkan. Respons pemeriksaan yang tidak valid menghasilkan penolakan tetap. Satu percakapan yang lolos memerlukan tiga panggilan model.
+Backend memakai `gemini-flash-lite-latest` dan free tier mengikuti kuota project Google. Nama model dapat diatur melalui `GEMINI_MODEL`. API key disimpan di server. Pemeriksaan topik dilakukan sebelum membuat jawaban dan sekali lagi sebelum jawaban ditampilkan. Respons pemeriksaan yang tidak valid menghasilkan penolakan tetap. Satu percakapan yang lolos memerlukan tiga panggilan model.
 
 Konteks produk dari laporan tersedia pada `server/context.md`.
 
