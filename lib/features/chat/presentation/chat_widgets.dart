@@ -16,35 +16,6 @@ class DesignIcon extends StatelessWidget {
       SvgPicture.asset('assets/icons/$name.svg');
 }
 
-class DesignStatusBar extends StatelessWidget {
-  const DesignStatusBar({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return const SizedBox(
-      height: 44,
-      child: Stack(
-        children: [
-          Positioned(left: 40, top: 15, child: DesignIcon('time')),
-          Positioned(
-            right: 21,
-            top: 16,
-            child: Row(
-              spacing: 4,
-              children: [
-                DesignIcon('signal'),
-                DesignIcon('wifi'),
-                DesignIcon('battery'),
-              ],
-            ),
-          ),
-          Positioned(right: 78, top: 8, child: DesignIcon('indicator')),
-        ],
-      ),
-    );
-  }
-}
-
 class AiAvatar extends StatelessWidget {
   const AiAvatar({super.key});
 

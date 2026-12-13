@@ -8,6 +8,7 @@ import '../../budget/domain/budget.dart';
 import '../../budget/presentation/budget_format.dart' as budget_format;
 import '../../budget/presentation/budget_page.dart';
 import '../../chat/data/chat_service.dart';
+import '../../chat/presentation/chat_fab.dart';
 import '../../chat/presentation/chat_page.dart';
 import '../../dashboard/data/dashboard_repository.dart';
 import '../../dashboard/presentation/dashboard_page.dart';
@@ -150,7 +151,8 @@ class _HomePageState extends State<HomePage> {
     });
   }
 
-  /// Dibuka di atas Manual Logging, jadi tombol kembali balik ke form.
+  /// Dibuka di atas Beranda atau Manual Logging, jadi tombol kembali balik ke
+  /// layar asal.
   void _openAiChat() {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
@@ -241,6 +243,7 @@ class _HomePageState extends State<HomePage> {
       ),
       child: Scaffold(
         backgroundColor: const Color(0xFFF8F9FA),
+        floatingActionButton: ChatFab(onPressed: _openAiChat),
         body: Stack(
           children: [
             // Top Blue Background Header
@@ -253,7 +256,7 @@ class _HomePageState extends State<HomePage> {
               bottom: false,
               child: SingleChildScrollView(
                 physics: const ClampingScrollPhysics(),
-                padding: const EdgeInsets.only(bottom: 24),
+                padding: const EdgeInsets.only(bottom: ChatFab.clearance),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [

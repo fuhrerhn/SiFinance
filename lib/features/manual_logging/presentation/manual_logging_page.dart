@@ -1,6 +1,7 @@
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../chat/presentation/chat_fab.dart';
 import '../data/manual_logging_repository.dart';
 import '../domain/manual_transaction.dart';
 import 'manual_logging_controller.dart';
@@ -23,7 +24,8 @@ class ManualLoggingPage extends StatefulWidget {
   /// memuat ulang dashboard.
   final VoidCallback? onSaved;
 
-  /// Dipanggil tombol "Catat Menggunakan AI" untuk membuka halaman AI Chat.
+  /// Dipanggil tombol "Catat Menggunakan AI" dan tombol chat mengambang untuk
+  /// membuka halaman AI Chat.
   final VoidCallback? onOpenAiChat;
 
   @override
@@ -117,6 +119,12 @@ class _ManualLoggingPageState extends State<ManualLoggingPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
+      // Disembunyikan saat keyboard terbuka supaya tidak menutupi kolom isian.
+      floatingActionButton: switch (widget.onOpenAiChat) {
+        final open? when MediaQuery.viewInsetsOf(context).bottom == 0 =>
+          ChatFab(onPressed: open),
+        _ => null,
+      },
       body: SafeArea(
         child: ListenableBuilder(
           listenable: _controller,
@@ -183,7 +191,12 @@ class _ManualLoggingPageState extends State<ManualLoggingPage> {
         AmountInput(controller: _amountField, onChanged: _controller.setAmount),
         const SizedBox(height: 72),
         Container(
-          padding: const EdgeInsets.all(24),
+          padding: EdgeInsets.fromLTRB(
+            24,
+            24,
+            24,
+            widget.onOpenAiChat == null ? 24 : ChatFab.clearance,
+          ),
           decoration: const BoxDecoration(
             color: Colors.white,
             boxShadow: [

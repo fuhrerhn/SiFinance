@@ -326,10 +326,9 @@ class _ChatPageState extends State<ChatPage> {
             color: Colors.white,
             child: Column(
               children: [
-                if (kIsWeb)
-                  const DesignStatusBar()
-                else
-                  SizedBox(height: MediaQuery.paddingOf(context).top),
+                SizedBox(
+                  height: MediaQuery.paddingOf(context).top + (kIsWeb ? 8 : 0),
+                ),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(24, 8, 24, 0),
                   child: SizedBox(

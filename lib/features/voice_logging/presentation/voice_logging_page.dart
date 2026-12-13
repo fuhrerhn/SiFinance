@@ -211,14 +211,13 @@ class _VoiceLoggingPageState extends State<VoiceLoggingPage> {
       },
       child: Scaffold(
         body: SafeArea(
-          top: !kIsWeb,
           bottom: false,
           child: Center(
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 480),
               child: Column(
                 children: [
-                  if (kIsWeb) const DesignStatusBar(),
+                  if (kIsWeb) const SizedBox(height: 8),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 12),
                     child: ConstrainedBox(
