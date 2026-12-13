@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart' as flutter_material;
+import 'package:material_ui/material_ui.dart' as flutter_material;
 import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
