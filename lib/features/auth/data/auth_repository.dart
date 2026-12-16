@@ -1,6 +1,11 @@
+import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../domain/auth_state.dart';
+
+/// Alamat kembali ke aplikasi Android setelah login di browser. Harus sama
+/// dengan intent-filter di AndroidManifest.xml dan Redirect URLs di Supabase.
+const mobileLoginRedirect = 'com.example.tekber://login-callback/';
 
 class AuthRepository {
   const AuthRepository(this.client);
@@ -16,6 +21,16 @@ class AuthRepository {
 
   Future<void> signIn(String email, String password) async {
     await client.auth.signInWithPassword(email: email, password: password);
+  }
+
+  /// Membuka halaman login Google. Sesi baru diterima lewat [changes] setelah
+  /// pengguna kembali ke aplikasi. Dipakai untuk masuk maupun daftar.
+  Future<void> signInWithGoogle() async {
+    final opened = await client.auth.signInWithOAuth(
+      OAuthProvider.google,
+      redirectTo: kIsWeb ? Uri.base.origin : mobileLoginRedirect,
+    );
+    if (!opened) throw const AuthException('Gagal membuka halaman Google');
   }
 
   Future<bool> signUp(String name, String email, String password) async {

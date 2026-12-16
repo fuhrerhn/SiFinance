@@ -46,6 +46,25 @@ class _SignUpPageState extends State<SignUpPage> {
     super.dispose();
   }
 
+  Future<void> _signInWithGoogle() async {
+    if (_isSubmitting) return;
+    setState(() => _isSubmitting = true);
+    try {
+      await widget.repository!.signInWithGoogle();
+    } catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(authErrorMessage(error)),
+            backgroundColor: Colors.red.shade700,
+          ),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _isSubmitting = false);
+    }
+  }
+
   void _navigateToHome() {
     Navigator.of(context).pushReplacement(
       MaterialPageRoute<void>(
@@ -431,7 +450,9 @@ class _SignUpPageState extends State<SignUpPage> {
                   child: OutlinedButton(
                     onPressed: widget.repository == null
                         ? _navigateToHome
-                        : null,
+                        : _isSubmitting
+                        ? null
+                        : _signInWithGoogle,
                     style: OutlinedButton.styleFrom(
                       padding: const EdgeInsets.symmetric(horizontal: 12),
                       side: const BorderSide(
