@@ -20,7 +20,6 @@ class ManualLoggingController extends ChangeNotifier {
   String? _account = 'Gopay';
   String _location = '';
   String _description = '';
-  bool _isPersonal = false;
 
   List<LogCategory> _categories = const [];
   bool _loadingCategories = true;
@@ -34,7 +33,6 @@ class ManualLoggingController extends ChangeNotifier {
   LogCategory? get category => _category;
   List<String> get accounts => List.unmodifiable(_accounts);
   String? get account => _account;
-  bool get isPersonal => _isPersonal;
   bool get loadingCategories => _loadingCategories;
   bool get categoriesFailed => _categoriesFailed;
   bool get saving => _saving;
@@ -106,11 +104,6 @@ class ManualLoggingController extends ChangeNotifier {
 
   void setDescription(String value) => _description = value;
 
-  void setPersonal(bool value) {
-    _isPersonal = value;
-    notifyListeners();
-  }
-
   /// Mengembalikan pesan kesalahan, atau null kalau data sudah lengkap.
   String? validate() {
     if (_amount <= 0) return 'Nominal harus lebih dari Rp0.';
@@ -140,7 +133,6 @@ class ManualLoggingController extends ChangeNotifier {
           paymentAccount: _account,
           location: _clean(_location),
           description: _clean(_description),
-          isPersonal: _isPersonal,
         ),
       );
       _saving = false;
