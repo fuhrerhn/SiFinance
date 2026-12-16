@@ -320,11 +320,6 @@ class _ManualLoggingPageState extends State<ManualLoggingPage> {
           style: inputText,
           decoration: const InputDecoration(hintText: 'Beli apa (cth: sayur)'),
         ),
-        const SizedBox(height: 12),
-        _PersonalField(
-          value: _controller.isPersonal,
-          onChanged: _controller.setPersonal,
-        ),
         if (_controller.error case final error?)
           Padding(
             padding: const EdgeInsets.only(top: 8),
@@ -453,61 +448,6 @@ class _CategoryField extends StatelessWidget {
             const FigmaIcon('chevron_field'),
           ],
         ),
-      ),
-    );
-  }
-}
-
-/// Baris "transaksi pribadi" di dalam kotak, dengan sakelar kecil.
-class _PersonalField extends StatelessWidget {
-  const _PersonalField({required this.value, required this.onChanged});
-
-  final bool value;
-  final ValueChanged<bool> onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    final primary = Theme.of(context).colorScheme.primary;
-    return Container(
-      constraints: const BoxConstraints(minHeight: 40),
-      padding: const EdgeInsets.symmetric(horizontal: 12),
-      decoration: BoxDecoration(
-        color: fieldFill,
-        border: Border.all(color: neutralLine),
-        borderRadius: BorderRadius.circular(6),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Text(
-              'Tandai sebagai transaksi pribadi',
-              style: TextStyle(
-                fontSize: 12,
-                color: value ? textDark : textHint,
-              ),
-            ),
-          ),
-          SizedBox(
-            width: 32,
-            height: 20,
-            child: FittedBox(
-              child: Switch(
-                value: value,
-                onChanged: onChanged,
-                materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                thumbColor: const WidgetStatePropertyAll(Colors.white),
-                trackColor: WidgetStateProperty.resolveWith(
-                  (states) => states.contains(WidgetState.selected)
-                      ? primary
-                      : textHint,
-                ),
-                trackOutlineColor: const WidgetStatePropertyAll(
-                  Colors.transparent,
-                ),
-              ),
-            ),
-          ),
-        ],
       ),
     );
   }
