@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="web/icons/Icon-192.png" alt="Logo SiFinance" width="110">
+<img src="docs/images/sifinance_logo.png" alt="Logo SiFinance" width="100">
 
 # SiFinance
 
@@ -20,13 +20,13 @@ Aplikasi mobile dan web untuk mengelola keuangan pribadi, dengan pencatatan manu
 [![Login](https://img.shields.io/badge/Tutorial-Login-F59E0B?style=for-the-badge)](#7-tutorial-login)
 [![Arsitektur](https://img.shields.io/badge/Lihat-Arsitektur-7C3AED?style=for-the-badge)](#4-arsitektur)
 
-<img src="assets/images/onboarding_manage_money.png" alt="Ilustrasi SiFinance" width="340">
+<img src="docs/images/onboarding_manage_money.png" alt="Ilustrasi SiFinance" width="340">
 
 </div>
 
 SiFinance membantu pengguna mencatat pemasukan dan pengeluaran, menetapkan batas anggaran per kategori, melihat ringkasan dan grafik pengeluaran, serta bertanya kepada asisten AI tentang data keuangannya sendiri. Aplikasi dibangun dengan Flutter dan Supabase. Fitur AI berjalan di server Node.js terpisah yang memanggil model Gemini.
 
-Repositori ini adalah implementasi dari prototipe desain SiFinance ([Framer](https://sifinance.framer.website/) dan Figma). Proyek ini dikerjakan sebagai tugas kuliah kelompok.
+Repositori ini adalah implementasi dari prototipe desain SiFinance (Framer dan Figma). Proyek ini dikerjakan sebagai tugas kuliah kelompok.
 
 > [!TIP]
 > Ingin langsung mencoba? Jalankan `flutter pub get`, lalu `flutter run -d chrome`. Mode demo tidak butuh akun maupun konfigurasi. Panduan login ada di [bagian 7](#7-tutorial-login).
@@ -45,7 +45,6 @@ Repositori ini adalah implementasi dari prototipe desain SiFinance ([Framer](htt
 10. [Pengujian](#10-pengujian)
 11. [Struktur proyek](#11-struktur-proyek)
 12. [Keterbatasan dan rencana pengembangan](#12-keterbatasan-dan-rencana-pengembangan)
-13. [Dokumentasi dan tautan](#13-dokumentasi-dan-tautan)
 
 ## 1. Latar belakang dan tujuan
 
@@ -55,12 +54,10 @@ Kegiatan needfinding dengan sembilan partisipan memperlihatkan dua kesulitan uta
 
 ### Tujuan aplikasi
 
-| | Tujuan |
-| --- | --- |
-| ⚡ | Memperpendek langkah pencatatan lewat form manual, AI Chat (teks dan gambar), dan Voice Logging. |
-| 📊 | Menampilkan kondisi keuangan secara ringkas di Beranda, Dashboard, dan Histori. |
-| 🎯 | Membantu pengguna menjaga pengeluaran dalam batas anggaran per kategori. |
-| 🔒 | Memisahkan data setiap akun sehingga pengguna hanya melihat datanya sendiri. |
+- Memperpendek langkah pencatatan lewat form manual, AI Chat (teks dan gambar), dan Voice Logging.
+- Menampilkan kondisi keuangan secara ringkas di Beranda, Dashboard, dan Histori.
+- Membantu pengguna menjaga pengeluaran dalam batas anggaran per kategori.
+- Memisahkan data setiap akun sehingga pengguna hanya melihat datanya sendiri.
 
 Target pengguna adalah mahasiswa yang mengelola uang bulanan, pekerja dengan pengeluaran harian yang beragam, dan orang yang baru mulai mencatat keuangan.
 
@@ -74,30 +71,30 @@ Target pengguna adalah mahasiswa yang mengelola uang bulanan, pekerja dengan pen
 
 | Aspek | Manfaat | Dukungan di aplikasi |
 | --- | --- | --- |
-| ⚡ Pencatatan lebih cepat | Hambatan mencatat lebih rendah, sehingga data pengguna lebih lengkap. | Catat manual, AI Chat, dan Voice Logging dengan konfirmasi sebelum disimpan. |
-| 📊 Visibilitas pengeluaran | Pengguna melihat pola per bulan dan per kategori tanpa menghitung sendiri. | Dashboard dengan filter periode, serta Histori dengan filter tanggal dan kategori. |
-| 🎯 Kontrol anggaran | Pengguna memantau batas, pemakaian, sisa, dan persentase tiap kategori. | Budget per kategori dengan periode mingguan, bulanan, atau tahunan. |
-| 💬 Tanya jawab bahasa alami | Pengguna bertanya langsung, tanpa membaca grafik. | AI Chat membaca ringkasan transaksi dan budget milik akun yang sedang masuk. |
-| 🔒 Privasi data | Setiap akun hanya dapat mengakses datanya sendiri. | Supabase Auth dan Row Level Security (RLS). Kunci AI hanya ada di server. |
-| 💸 Biaya pengembangan | Satu basis kode untuk Android, iOS, web, dan desktop. Backend memakai layanan BaaS. | Flutter dan Supabase. Penggunaan Gemini free tier mengikuti kuota project Google. |
+| Pencatatan lebih cepat | Hambatan mencatat lebih rendah, sehingga data pengguna lebih lengkap. | Catat manual, AI Chat, dan Voice Logging dengan konfirmasi sebelum disimpan. |
+| Visibilitas pengeluaran | Pengguna melihat pola per bulan dan per kategori tanpa menghitung sendiri. | Dashboard dengan filter periode, serta Histori dengan filter tanggal dan kategori. |
+| Kontrol anggaran | Pengguna memantau batas, pemakaian, sisa, dan persentase tiap kategori. | Budget per kategori dengan periode mingguan, bulanan, atau tahunan. |
+| Tanya jawab bahasa alami | Pengguna bertanya langsung, tanpa membaca grafik. | AI Chat membaca ringkasan transaksi dan budget milik akun yang sedang masuk. |
+| Privasi data | Setiap akun hanya dapat mengakses datanya sendiri. | Supabase Auth dan Row Level Security (RLS). Kunci AI hanya ada di server. |
+| Biaya pengembangan | Satu basis kode untuk Android, iOS, web, dan desktop. Backend memakai layanan BaaS. | Flutter dan Supabase. Penggunaan Gemini free tier mengikuti kuota project Google. |
 
 ## 3. Fitur dan status
 
-Legenda status: ✅ Tersedia (sudah diimplementasikan di kode), 🟡 Terbatas (ada syarat atau belum diuji penuh), dan ⏳ Belum (belum diimplementasikan).
+Kolom status memakai tiga nilai: Tersedia (sudah diimplementasikan di kode), Terbatas (ada syarat atau belum diuji penuh), dan Belum (belum diimplementasikan).
 
 | Fitur | Fungsi | Status |
 | --- | --- | --- |
-| 🔐 Sign Up dan Sign In | Daftar dan masuk dengan email dan kata sandi lewat Supabase Auth. Sesi dipulihkan saat aplikasi dibuka kembali, dan pengguna dapat keluar. | ✅ Tersedia |
-| 🔵 Masuk dengan Google | Tombol Masuk dan Daftar dengan Google sudah terhubung ke Supabase Auth. Butuh konfigurasi Google Cloud dan Supabase, dan hanya akun penguji yang dapat masuk selama consent screen berstatus Testing. Pengujian sampai Beranda belum didokumentasikan. | 🟡 Terbatas |
-| 🔑 Lupa kata sandi (OTP) | Ada di desain Figma. | ⏳ Belum |
-| 🏠 Beranda | Saldo (pemasukan dikurangi pengeluaran), pemasukan dan pengeluaran bulan berjalan, status budget, dan transaksi terakhir. Menu bawah berisi Beranda, Dashboard, Catat, Budget, dan Transaksi. | ✅ Tersedia |
-| ✍️ Catat (Manual Logging) | Form jenis transaksi, tanggal, nominal, kategori berkelompok yang dapat dicari, akun pembayaran, lokasi, dan keterangan. Tombol Selesai menyimpan lalu menutup form. Tombol Tambah Lagi menyimpan lalu mengosongkan isian. | ✅ Tersedia |
-| 📈 Dashboard | Total pengeluaran, grafik batang enam bulan terakhir, rata-rata enam bulan, dan diagram per kategori. Filter periode: Bulan ini, 3 bulan, 6 bulan, Tahun ini, dan Semua waktu. | ✅ Tersedia |
-| 🎯 Budget | Tambah, ubah, dan hapus anggaran per kategori. Periode Setiap Minggu, Setiap Bulan, atau Setiap Tahun. Satu kategori hanya boleh punya satu budget. Kartu menampilkan batas, pemakaian, sisa, dan persentase. | ✅ Tersedia. Peringatan otomatis saat mendekati batas belum ada. |
-| 🧾 Transaksi (Histori) | Daftar per hari dari yang terbaru, filter rentang tanggal dan kategori, 30 transaksi per halaman dengan tombol Muat lebih banyak. | ✅ Tersedia. Ubah dan hapus transaksi belum ada. |
-| 💬 AI Chat | Percakapan keuangan, balasan cepat, lampiran gambar, dan akses ke Voice Logging. | ✅ Tersedia. Butuh server AI untuk jawaban nyata, dan riwayat tidak disimpan ke database. |
-| 🎙️ Voice Logging | Rekam satu transaksi, Gemini membuat transkrip dan draft, pengguna memeriksa lalu menyimpan. | ✅ Tersedia. Butuh server AI dan akun yang sudah masuk. |
-| 👪 Grup keluarga | Tabel `family_group` sudah ada di database. | ⏳ Belum (tanpa antarmuka) |
+| Sign Up dan Sign In | Daftar dan masuk dengan email dan kata sandi lewat Supabase Auth. Sesi dipulihkan saat aplikasi dibuka kembali, dan pengguna dapat keluar. | Tersedia |
+| Masuk dengan Google | Tombol Masuk dan Daftar dengan Google sudah terhubung ke Supabase Auth. Butuh konfigurasi Google Cloud dan Supabase, dan hanya akun penguji yang dapat masuk selama consent screen berstatus Testing. Pengujian sampai Beranda belum didokumentasikan. | Terbatas |
+| Lupa kata sandi (OTP) | Ada di desain Figma. | Belum |
+| Beranda | Saldo (pemasukan dikurangi pengeluaran), pemasukan dan pengeluaran bulan berjalan, status budget, dan transaksi terakhir. Menu bawah berisi Beranda, Dashboard, Catat, Budget, dan Transaksi. | Tersedia |
+| Catat (Manual Logging) | Form jenis transaksi, tanggal, nominal, kategori berkelompok yang dapat dicari, akun pembayaran, lokasi, dan keterangan. Tombol Selesai menyimpan lalu menutup form. Tombol Tambah Lagi menyimpan lalu mengosongkan isian. | Tersedia |
+| Dashboard | Total pengeluaran, grafik batang enam bulan terakhir, rata-rata enam bulan, dan diagram per kategori. Filter periode: Bulan ini, 3 bulan, 6 bulan, Tahun ini, dan Semua waktu. | Tersedia |
+| Budget | Tambah, ubah, dan hapus anggaran per kategori. Periode Setiap Minggu, Setiap Bulan, atau Setiap Tahun. Satu kategori hanya boleh punya satu budget. Kartu menampilkan batas, pemakaian, sisa, dan persentase. | Tersedia. Peringatan otomatis saat mendekati batas belum ada. |
+| Transaksi (Histori) | Daftar per hari dari yang terbaru, filter rentang tanggal dan kategori, 30 transaksi per halaman dengan tombol Muat lebih banyak. | Tersedia. Ubah dan hapus transaksi belum ada. |
+| AI Chat | Percakapan keuangan, balasan cepat, lampiran gambar, dan akses ke Voice Logging. | Tersedia. Butuh server AI untuk jawaban nyata, dan riwayat tidak disimpan ke database. |
+| Voice Logging | Rekam satu transaksi, Gemini membuat transkrip dan draft, pengguna memeriksa lalu menyimpan. | Tersedia. Butuh server AI dan akun yang sudah masuk. |
+| Grup keluarga | Tabel `family_group` sudah ada di database. | Belum (tanpa antarmuka) |
 
 ## 4. Arsitektur
 
@@ -105,11 +102,11 @@ Aplikasi Flutter berbicara dengan dua layanan. Data keuangan dan autentikasi lan
 
 ```mermaid
 flowchart LR
-    U["👤 Pengguna"] --> A["📱 Aplikasi Flutter<br/>Android, iOS, web"]
-    A -->|"Auth + Data API (RLS)"| S[("🗄️ Supabase<br/>Auth + PostgreSQL")]
-    A -->|"HTTP /api/chat dan /api/voice"| N["⚙️ Server Node.js<br/>folder server/"]
+    U["Pengguna"] --> A["Aplikasi Flutter<br/>Android, iOS, web"]
+    A -->|"Auth + Data API (RLS)"| S[("Supabase<br/>Auth + PostgreSQL")]
+    A -->|"HTTP /api/chat dan /api/voice"| N["Server Node.js<br/>folder server/"]
     N -->|"token sesi pengguna"| S
-    N --> G["✨ Gemini API"]
+    N --> G["Gemini API"]
 
     classDef user fill:#FEF3C7,stroke:#F59E0B,color:#78350F
     classDef app fill:#DBEAFE,stroke:#2563EB,color:#1E3A8A
@@ -140,19 +137,19 @@ Beberapa keputusan desain yang perlu diketahui pembaca kode:
 
 | Komponen | Teknologi | Fungsi |
 | --- | --- | --- |
-| 📱 Aplikasi | Flutter 3.47 atau lebih baru, Dart `^3.13.0`, `material_ui`, font Poppins | Antarmuka lintas platform. |
-| 🗄️ Backend as a Service | Supabase (`supabase_flutter` 2.18.3): Auth, PostgreSQL, Data API, RLS | Akun, penyimpanan data, dan kontrol akses per akun. |
-| 📊 Grafik dan format | `fl_chart` 1.3.1, `intl` 0.20.3 | Grafik pengeluaran, serta format Rupiah dan tanggal Indonesia. |
-| 💬 AI Chat | `http`, `image_picker`, `file_selector` | Permintaan ke server AI dan lampiran gambar. |
-| 🎙️ Voice Logging | `record`, `audioplayers` | Merekam dan memutar ulang suara. |
-| ⚙️ Server AI | Node.js 22 atau lebih baru, tanpa framework, model `gemini-flash-lite-latest` | Pemeriksaan topik, jawaban, dan ekstraksi transaksi dari suara. |
-| 🧪 Pengujian | `flutter test`, `node --test`, pgTAP (`supabase test db`) | Tes unit, widget, backend, dan kebijakan RLS. |
+| Aplikasi | Flutter 3.47 atau lebih baru, Dart `^3.13.0`, `material_ui`, font Poppins | Antarmuka lintas platform. |
+| Backend as a Service | Supabase (`supabase_flutter` 2.18.3): Auth, PostgreSQL, Data API, RLS | Akun, penyimpanan data, dan kontrol akses per akun. |
+| Grafik dan format | `fl_chart` 1.3.1, `intl` 0.20.3 | Grafik pengeluaran, serta format Rupiah dan tanggal Indonesia. |
+| AI Chat | `http`, `image_picker`, `file_selector` | Permintaan ke server AI dan lampiran gambar. |
+| Voice Logging | `record`, `audioplayers` | Merekam dan memutar ulang suara. |
+| Server AI | Node.js 22 atau lebih baru, tanpa framework, model `gemini-flash-lite-latest` | Pemeriksaan topik, jawaban, dan ekstraksi transaksi dari suara. |
+| Pengujian | `flutter test`, `node --test`, pgTAP (`supabase test db`) | Tes unit, widget, backend, dan kebijakan RLS. |
 
 ## 6. Menjalankan aplikasi
 
 ### Prasyarat
 
-- [Flutter SDK](https://docs.flutter.dev/get-started/install) sudah terpasang, minimal 3.47.0 dengan Dart sesuai batas `^3.13.0` di `pubspec.yaml`.
+- Flutter SDK sudah terpasang, minimal 3.47.0 dengan Dart sesuai batas `^3.13.0` di `pubspec.yaml`.
 - Perangkat, emulator, atau browser yang mendukung Flutter.
 
 ```bash
@@ -171,12 +168,12 @@ flutter pub get
 
 ```mermaid
 flowchart TD
-    Mulai(["▶️ Mulai"]) --> Q1{"Punya berkas<br/>config/supabase.json?"}
-    Q1 -->|Tidak| D["🟢 Mode A: demo<br/>flutter run -d chrome"]
-    Q1 -->|Ya| B["🔵 Mode B: Supabase<br/>--dart-define-from-file"]
+    Mulai(["Mulai"]) --> Q1{"Punya berkas<br/>config/supabase.json?"}
+    Q1 -->|Tidak| D["Mode A: demo<br/>flutter run -d chrome"]
+    Q1 -->|Ya| B["Mode B: Supabase<br/>--dart-define-from-file"]
     B --> Q2{"Perlu AI Chat atau<br/>Voice Logging?"}
-    Q2 -->|Ya| C["🟣 Mode C: jalankan server/<br/>lalu tambahkan API_BASE_URL"]
-    Q2 -->|Tidak| Selesai(["✅ Siap dipakai"])
+    Q2 -->|Ya| C["Mode C: jalankan server/<br/>lalu tambahkan API_BASE_URL"]
+    Q2 -->|Tidak| Selesai(["Siap dipakai"])
     C --> Selesai
     D --> Selesai
 
@@ -190,11 +187,11 @@ flowchart TD
 
 | Mode | Kapan dipakai | Butuh konfigurasi |
 | --- | --- | --- |
-| 🟢 A. Demo | Melihat tampilan dan alur dengan cepat. | Tidak ada. |
-| 🔵 B. Supabase | Memakai akun dan data sungguhan. | `config/supabase.json`. |
-| 🟣 C. AI dan Voice | Mencoba AI Chat dan Voice Logging dengan model nyata. | `server/.env` dan `config/supabase.json`. |
+| A. Demo | Melihat tampilan dan alur dengan cepat. | Tidak ada. |
+| B. Supabase | Memakai akun dan data sungguhan. | `config/supabase.json`. |
+| C. AI dan Voice | Mencoba AI Chat dan Voice Logging dengan model nyata. | `server/.env` dan `config/supabase.json`. |
 
-### 🟢 Mode A: demo, tanpa konfigurasi
+### Mode A: demo, tanpa konfigurasi
 
 ```bash
 flutter run -d chrome
@@ -207,7 +204,7 @@ Alurnya dimulai dari splash dan onboarding, lalu formulir demo dan Beranda. Form
 
 Cara masuk pada mode ini dijelaskan di [bagian 7](#7-tutorial-login).
 
-### 🔵 Mode B: Supabase
+### Mode B: Supabase
 
 1. Siapkan backend. Ada dua pilihan:
    - Proyek hosted: minta URL proyek dan publishable key kepada tim.
@@ -232,7 +229,7 @@ Catatan platform:
 - Konfigurasi Android memakai NDK `30.0.16248370` dan `kotlin.incremental=false` untuk mengatasi cache Kotlin lintas drive Windows.
 - Untuk Supabase hosted, terapkan seluruh migrasi ke proyek tujuan dan pastikan Data API mengekspos skema `public`. Data demo ditambahkan terpisah dari migrasi.
 
-### 🟣 Mode C: AI Chat dan Voice Logging
+### Mode C: AI Chat dan Voice Logging
 
 Lihat [bagian 9](#9-ai-chat-dan-voice-logging).
 
@@ -407,10 +404,10 @@ flutter run -d chrome --web-port 5173 --dart-define-from-file=config/supabase.js
 
 ```mermaid
 flowchart LR
-    R["🎙️ Rekam satu transaksi"] --> P["Proses suara dengan Gemini"]
-    P --> T["📝 Transkrip dan draft transaksi"]
+    R["Rekam satu transaksi"] --> P["Proses suara dengan Gemini"]
+    P --> T["Transkrip dan draft transaksi"]
     T --> C{"Pengguna memeriksa"}
-    C -->|Simpan transaksi| DB[("🗄️ Tabel transaksi")]
+    C -->|Simpan transaksi| DB[("Tabel transaksi")]
     C -->|Batal| X["Draft dibuang"]
 
     classDef step fill:#EDE9FE,stroke:#7C3AED,color:#4C1D95
@@ -493,14 +490,3 @@ Konfigurasi target tersedia di `android/`, `ios/`, `web/`, `linux/`, `macos/`, d
 | Antarmuka grup keluarga dan pengaturan privasi belum dibuat. | Menambahkan Family Group dan pengaturan privasi. |
 | Pesan galat `startupError` saat Supabase gagal dimulai belum ditampilkan di layar. | Menampilkan pesan galat tersebut. |
 | Tidak ada integrasi dengan rekening bank atau dompet digital. | Belum direncanakan. |
-
-## 13. Dokumentasi dan tautan
-
-| | Tautan |
-| --- | --- |
-| 🤝 | [Panduan kontribusi](CONTRIBUTING.md) |
-| 🎨 | [Website SiFinance (Framer)](https://sifinance.framer.website/) |
-| 🖌️ | [Figma](https://www.figma.com/design/i80Wqb7FH7h5xENDJIqadd/Workspace?node-id=651-11523) |
-| 📄 | [Proposal SiFinance](https://docs.google.com/document/d/1TwlXNP-6PDe-9W5qGp9p6KpwvoDlnpAWJMJwtfQgt64/edit?usp=sharing) |
-| 📘 | [Final Report](https://drive.google.com/file/d/1pF_tffor4AOPkYp6tAFZOXg8ML9j8Nlf/view) |
-| 📒 | [Logbook](https://docs.google.com/spreadsheets/d/1j2anqDvT69hO2wmlaCmWk45P5Fl-iSF7MAmQIiyRJ2k/edit?gid=179656092#gid=179656092) |
