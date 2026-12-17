@@ -130,10 +130,7 @@ class _ManualLoggingPageState extends State<ManualLoggingPage> {
           listenable: _controller,
           builder: (context, _) => Column(
             children: [
-              _Header(
-                onBack: () => Navigator.of(context).maybePop(),
-                onUpload: () => _comingSoon('Upload struk'),
-              ),
+              _Header(onBack: () => Navigator.of(context).maybePop()),
               Expanded(
                 child: SingleChildScrollView(
                   child: Center(
@@ -350,15 +347,14 @@ class _ManualLoggingPageState extends State<ManualLoggingPage> {
 }
 
 class _Header extends StatelessWidget {
-  const _Header({required this.onBack, required this.onUpload});
+  const _Header({required this.onBack});
 
   final VoidCallback onBack;
-  final VoidCallback onUpload;
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 8, 24, 0),
+      padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
       child: Row(
         children: [
           IconButton(
@@ -377,28 +373,8 @@ class _Header extends StatelessWidget {
               ),
             ),
           ),
-          InkWell(
-            onTap: onUpload,
-            borderRadius: BorderRadius.circular(21),
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
-              decoration: BoxDecoration(
-                color: Theme.of(context).colorScheme.primary,
-                borderRadius: BorderRadius.circular(21),
-              ),
-              child: const Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  FigmaIcon('upload_plus'),
-                  SizedBox(width: 4),
-                  Text(
-                    'Upload',
-                    style: TextStyle(fontSize: 10, color: textLight),
-                  ),
-                ],
-              ),
-            ),
-          ),
+          // Selebar tombol kembali, supaya judul tetap di tengah.
+          const SizedBox(width: 48),
         ],
       ),
     );
