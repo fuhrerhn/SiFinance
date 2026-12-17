@@ -113,26 +113,6 @@ class OnboardingPage extends StatelessWidget {
                           ),
                         ),
                       ),
-                      const SizedBox(height: 38),
-                      // Page Indicators (4 dots with 4th blue dot at the end)
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: List.generate(4, (dotIndex) {
-                          final isActive = dotIndex == 3;
-                          return AnimatedContainer(
-                            duration: const Duration(milliseconds: 250),
-                            margin: const EdgeInsets.symmetric(horizontal: 2.5),
-                            width: isActive ? 20 : 6,
-                            height: 6,
-                            decoration: BoxDecoration(
-                              color: isActive
-                                  ? const Color(0xFF004CFF)
-                                  : const Color(0xFFE2E4E8),
-                              borderRadius: BorderRadius.circular(3),
-                            ),
-                          );
-                        }),
-                      ),
                       const SizedBox(height: 24),
                     ],
                   ),

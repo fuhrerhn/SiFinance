@@ -34,16 +34,8 @@ void main() {
     expect(find.text('Kembali'), findsOneWidget);
     expect(find.text('Lanjut'), findsOneWidget);
 
-    // Verify Page Indicator (4 dots exist, last one is active/blue)
-    final animatedContainers = find.byType(AnimatedContainer);
-    expect(animatedContainers, findsNWidgets(4));
-
-    // Verify active dot width is 20 and inactive is 6
-    final containerWidgets = tester.widgetList<AnimatedContainer>(
-      animatedContainers,
-    );
-    final dotWidths = containerWidgets.map((c) => c.constraints?.maxWidth).toList();
-    expect(dotWidths, [6.0, 6.0, 6.0, 20.0]);
+    // Onboarding hanya satu halaman, jadi tidak ada indikator titik.
+    expect(find.byType(AnimatedContainer), findsNothing);
   });
 
   testWidgets('Kembali and Lanjut buttons work in Onboarding', (
