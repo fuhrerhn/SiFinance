@@ -62,7 +62,9 @@ class _SplashPageState extends State<SplashPage>
     if (widget.onFinished != null) {
       widget.onFinished!();
     } else {
-      Navigator.of(context).pushReplacement(
+      // push, bukan pushReplacement, supaya tombol Kembali di onboarding
+      // masih bisa kembali ke splash.
+      Navigator.of(context).push(
         PageRouteBuilder<void>(
           pageBuilder: (context, animation, secondaryAnimation) =>
               OnboardingPage(
@@ -108,9 +110,10 @@ class _SplashPageState extends State<SplashPage>
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
+                    // Hanya tinggi yang diatur, lebar mengikuti rasio logo
+                    // (888:929) supaya gambar tidak melar.
                     Image.asset(
-                      'assets/images/sifinance_logo_transparent.png',
-                      width: 114,
+                      'assets/images/sifinance_logo_white.png',
                       height: 104,
                       fit: BoxFit.contain,
                     ),
