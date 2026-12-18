@@ -6,14 +6,14 @@
 
 **Spend wise. life nice.**
 
-Aplikasi mobile dan web untuk mengelola keuangan pribadi, dengan pencatatan manual, AI Chat, dan Voice Logging.
+Aplikasi mobile untuk mengelola keuangan pribadi, dengan pencatatan manual, AI Chat, dan Voice Logging.
 
 ![Flutter](https://img.shields.io/badge/Flutter-3.47%2B-02569B?style=flat-square&logo=flutter&logoColor=white)
 ![Dart](https://img.shields.io/badge/Dart-3.13-0175C2?style=flat-square&logo=dart&logoColor=white)
 ![Supabase](https://img.shields.io/badge/Supabase-Auth%20%2B%20PostgreSQL-3ECF8E?style=flat-square&logo=supabase&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-22%2B-339933?style=flat-square&logo=nodedotjs&logoColor=white)
 ![Gemini](https://img.shields.io/badge/Gemini-flash--lite-8E75B2?style=flat-square&logo=googlegemini&logoColor=white)
-![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20Web-0A66FF?style=flat-square)
+![Platform](https://img.shields.io/badge/Platform-Mobile%20%28Android%29-0A66FF?style=flat-square)
 
 [![Fitur](https://img.shields.io/badge/Lihat-Fitur-0A66FF?style=for-the-badge)](#3-fitur-dan-status)
 [![Jalankan](https://img.shields.io/badge/Cara-Menjalankan-16A34A?style=for-the-badge)](#6-menjalankan-aplikasi)
@@ -25,6 +25,8 @@ Aplikasi mobile dan web untuk mengelola keuangan pribadi, dengan pencatatan manu
 </div>
 
 ## Anggota kelompok
+
+Kelas B, Kelompok 4.
 
 | No | Nama lengkap | NRP | Username GitHub |
 | --- | --- | --- | --- |
@@ -88,7 +90,7 @@ Target pengguna adalah mahasiswa yang mengelola uang bulanan, pekerja dengan pen
 | Kontrol anggaran | Pengguna memantau batas, pemakaian, sisa, dan persentase tiap kategori. | Budget per kategori dengan periode mingguan, bulanan, atau tahunan. |
 | Tanya jawab bahasa alami | Pengguna bertanya langsung, tanpa membaca grafik. | AI Chat membaca ringkasan transaksi dan budget milik akun yang sedang masuk. |
 | Privasi data | Setiap akun hanya dapat mengakses datanya sendiri. | Supabase Auth dan Row Level Security (RLS). Kunci AI hanya ada di server. |
-| Biaya pengembangan | Satu basis kode untuk Android dan web sebagai target awal. Folder proyek juga memuat konfigurasi iOS dan desktop. Backend memakai layanan BaaS. | Flutter dan Supabase. Penggunaan Gemini free tier mengikuti kuota project Google. |
+| Biaya pengembangan | Satu basis kode Flutter untuk aplikasi mobile, dengan Android sebagai target awal. Backend memakai layanan BaaS. | Flutter dan Supabase. Penggunaan Gemini free tier mengikuti kuota project Google. |
 
 ## 3. Fitur dan status
 
@@ -114,7 +116,7 @@ Aplikasi Flutter berbicara dengan dua layanan. Data keuangan dan autentikasi lan
 
 ```mermaid
 flowchart LR
-    U["Pengguna"] --> A["Aplikasi Flutter<br/>Android dan web"]
+    U["Pengguna"] --> A["Aplikasi mobile Flutter<br/>Android"]
     A -->|"Auth + Data API (RLS)"| S[("Supabase<br/>Auth + PostgreSQL")]
     A -->|"HTTP /api/chat dan /api/voice"| N["Server Node.js<br/>folder server/"]
     N -->|"token sesi pengguna"| S
@@ -149,7 +151,7 @@ Beberapa keputusan desain yang perlu diketahui pembaca kode:
 
 | Komponen | Teknologi | Fungsi |
 | --- | --- | --- |
-| Aplikasi | Flutter 3.47 atau lebih baru, Dart `^3.13.0`, `material_ui`, font Poppins | Antarmuka lintas platform. |
+| Aplikasi | Flutter 3.47 atau lebih baru, Dart `^3.13.0`, `material_ui`, font Poppins | Antarmuka aplikasi mobile. |
 | Backend as a Service | Supabase (`supabase_flutter` 2.18.3): Auth, PostgreSQL, Data API, RLS | Akun, penyimpanan data, dan kontrol akses per akun. |
 | Grafik dan format | `fl_chart` 1.3.1, `intl` 0.20.3 | Grafik pengeluaran, serta format Rupiah dan tanggal Indonesia. |
 | AI Chat | `http`, `image_picker`, `file_selector` | Permintaan ke server AI dan lampiran gambar. |
@@ -158,6 +160,9 @@ Beberapa keputusan desain yang perlu diketahui pembaca kode:
 | Pengujian | `flutter test`, `node --test`, pgTAP (`supabase test db`) | Tes unit, widget, backend, dan kebijakan RLS. |
 
 ## 6. Menjalankan aplikasi
+
+> [!NOTE]
+> SiFinance adalah aplikasi mobile. Perintah dengan `-d chrome` hanya untuk mencoba cepat di laptop. Untuk menjalankannya sebagai aplikasi mobile, buka Android Emulator atau sambungkan HP, lalu jalankan `flutter run` tanpa `-d chrome` dan `--web-port`.
 
 ### Prasyarat
 
