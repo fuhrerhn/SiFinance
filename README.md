@@ -13,7 +13,7 @@ Aplikasi mobile dan web untuk mengelola keuangan pribadi, dengan pencatatan manu
 ![Supabase](https://img.shields.io/badge/Supabase-Auth%20%2B%20PostgreSQL-3ECF8E?style=flat-square&logo=supabase&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-22%2B-339933?style=flat-square&logo=nodedotjs&logoColor=white)
 ![Gemini](https://img.shields.io/badge/Gemini-flash--lite-8E75B2?style=flat-square&logo=googlegemini&logoColor=white)
-![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20iOS%20%7C%20Web-0A66FF?style=flat-square)
+![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20Web-0A66FF?style=flat-square)
 
 [![Fitur](https://img.shields.io/badge/Lihat-Fitur-0A66FF?style=for-the-badge)](#3-fitur-dan-status)
 [![Jalankan](https://img.shields.io/badge/Cara-Menjalankan-16A34A?style=for-the-badge)](#6-menjalankan-aplikasi)
@@ -23,6 +23,18 @@ Aplikasi mobile dan web untuk mengelola keuangan pribadi, dengan pencatatan manu
 <img src="docs/images/onboarding_manage_money.png" alt="Ilustrasi SiFinance" width="340">
 
 </div>
+
+## Anggota kelompok
+
+| No | Nama lengkap | NRP | Username GitHub |
+| --- | --- | --- | --- |
+| 1 | Maria Elvina Putri Damayanti | 5026241012 | `mariaelvina` |
+| 2 | I Gusti Made Sedana Yoga | 5026241037 | `sedana-yoga` |
+| 3 | Muhammad Akbar Ilman Setijadi | 5026241111 | `b4r1e` |
+| 4 | Farhan Fitran Maulana | 5026241153 | `fuhrerhn` |
+| 5 | Muhammad Afif Tammam | 5026241159 | `afiftammam` |
+| 6 | Muhammad Rasyid Bomantoro Setya Putra | 5026241192 | `RasyidDevs` |
+| 7 | Fahmi Gema Fadilla | 5026241200 | `FahmiGF` |
 
 SiFinance membantu pengguna mencatat pemasukan dan pengeluaran, menetapkan batas anggaran per kategori, melihat ringkasan dan grafik pengeluaran, serta bertanya kepada asisten AI tentang data keuangannya sendiri. Aplikasi dibangun dengan Flutter dan Supabase. Fitur AI berjalan di server Node.js terpisah yang memanggil model Gemini.
 
@@ -76,7 +88,7 @@ Target pengguna adalah mahasiswa yang mengelola uang bulanan, pekerja dengan pen
 | Kontrol anggaran | Pengguna memantau batas, pemakaian, sisa, dan persentase tiap kategori. | Budget per kategori dengan periode mingguan, bulanan, atau tahunan. |
 | Tanya jawab bahasa alami | Pengguna bertanya langsung, tanpa membaca grafik. | AI Chat membaca ringkasan transaksi dan budget milik akun yang sedang masuk. |
 | Privasi data | Setiap akun hanya dapat mengakses datanya sendiri. | Supabase Auth dan Row Level Security (RLS). Kunci AI hanya ada di server. |
-| Biaya pengembangan | Satu basis kode untuk Android, iOS, web, dan desktop. Backend memakai layanan BaaS. | Flutter dan Supabase. Penggunaan Gemini free tier mengikuti kuota project Google. |
+| Biaya pengembangan | Satu basis kode untuk Android dan web sebagai target awal. Folder proyek juga memuat konfigurasi iOS dan desktop. Backend memakai layanan BaaS. | Flutter dan Supabase. Penggunaan Gemini free tier mengikuti kuota project Google. |
 
 ## 3. Fitur dan status
 
@@ -102,7 +114,7 @@ Aplikasi Flutter berbicara dengan dua layanan. Data keuangan dan autentikasi lan
 
 ```mermaid
 flowchart LR
-    U["Pengguna"] --> A["Aplikasi Flutter<br/>Android, iOS, web"]
+    U["Pengguna"] --> A["Aplikasi Flutter<br/>Android dan web"]
     A -->|"Auth + Data API (RLS)"| S[("Supabase<br/>Auth + PostgreSQL")]
     A -->|"HTTP /api/chat dan /api/voice"| N["Server Node.js<br/>folder server/"]
     N -->|"token sesi pengguna"| S
